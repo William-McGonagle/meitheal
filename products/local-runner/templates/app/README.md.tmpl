@@ -1,0 +1,44 @@
+# __APP_NAME__
+
+Platform application (`__APP_ID__`).
+
+## Layout
+
+- `app.ts` — trusted entry (`defineApp`); executed only with `platform app … --trust`
+- `backend.ts` — optional handler overrides (handlers usually live in `functions/`)
+- `functions/` — co-located contracts + handlers (discovered)
+- `schemas/`, `interfaces/`, `events/`, `workflows/`, `migrations/`
+- `routes/**/page.tsx` — React guest pages (default UI, ADR-0012)
+- `slots/**/slot.tsx` — optional React guest contributions
+- `api/**/route.ts` — HTTP endpoints at `/api/apps/__APP_ID__/…` (API-key by default)
+- `tests/` — Vitest (no runner required)
+- `generated/platform/` — regenerated types (`platform app types`); do not edit
+
+## Day-1 commands
+
+```bash
+pnpm install                              # CLI never runs a package manager
+platform app create __APP_ID__ --link --trust   # or link an existing tree:
+platform app link ./ --trust
+platform app add resource widget          # schema + CRUD + pages + API routes
+platform app types --trust                # typed create…Db factories
+platform app validate --trust
+platform app build --trust --out ./artifact
+platform dev                              # watch + overlay (last-good retained)
+```
+
+HTTP (after install + key):
+
+```bash
+platform api-key create --app __APP_ID__ --name local --scope-route '*'
+curl -H "Authorization: Bearer pak_…" http://127.0.0.1:<port>/api/apps/__APP_ID__/v1/…
+```
+
+## Rules
+
+- Prefer co-located handlers in `functions/*.ts`. Explicit `backend.ts` `handlers` win on id collision.
+- Use `"use no-auth";` / `"use api-key";` at the top of a file when you need non-session auth (enforced at the control plane).
+- Author UI as React guests under `routes/` / `slots/` via `@meitheal/guest/react` with your own HTML/CSS.
+  Astryx is control-plane only; optional in the guest if you add the dependency yourself.
+- Never import Node built-ins or privileged `@meitheal/*` packages in app code.
+- Do not edit `generated/platform/`; regenerate with `platform app types --trust`.

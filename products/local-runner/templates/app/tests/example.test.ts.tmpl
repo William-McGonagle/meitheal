@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import {
+  createClient,
+  type CapabilityDiscovery,
+  type HandshakeResponse,
+  type InvocationResponse,
+  type Transport,
+  type WireResult,
+} from '@meitheal/sdk';
+
+/**
+ * SDK-style unit test: stub transport (no runner required).
+ * Not a production fixture — local verification only.
+ */
+function stubTransport(): Transport {
+  return {
+    handshake: async (): Promise<WireResult<HandshakeResponse>> => ({
+      ok: true,
+      value: {
+        protocolVersion: '1.0.0',
+        runtime: { kind: 'local-runner', version: '0.0.0' },
+        sdkRange: '*',
+        capabilities: {
+          capabilities: [{ id: 'db', version: '1.0.0', status: 'available', modes: [] }],
+        },
+        correlationId: 'cor_test' as HandshakeResponse['correlationId'],
+      },
+    }),
+    invoke: async (req): Promise<WireResult<InvocationResponse>> => ({
+      ok: true,
+      value: {
+        correlationId: req.correlationId,
+        output: req.input,
+      },
+    }),
+    capabilities: async (): Promise<WireResult<CapabilityDiscovery>> => ({
+      ok: true,
+      value: { capabilities: [] },
+    }),
+  };
+}
+
+describe('__APP_ID__ sdk client', () => {
+  it('handshakes and echoes through a stub transport', async () => {
+    const client = createClient({ transport: stubTransport() });
+    const session = await client.connect();
+    expect(session.protocolVersion).toBe('1.0.0');
+    const out = await client.invoke('__APP_ID__.create', { content: 'hello' });
+    expect(out).toEqual({ content: 'hello' });
+  });
+});

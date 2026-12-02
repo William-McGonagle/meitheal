@@ -1,0 +1,33 @@
+{
+  "name": "@meitheal/manifest",
+  "version": "0.0.0",
+  "description": "Portable app manifest: defineApp/defineFunction declarations, validation, canonical form and type generation.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "LICENSE",
+    "dist",
+    "!dist/.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@meitheal/contracts": "workspace:*",
+    "@meitheal/policy": "workspace:*",
+    "@meitheal/schema": "workspace:*",
+    "@meitheal/ui-protocol": "workspace:*",
+    "@meitheal/workflows": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

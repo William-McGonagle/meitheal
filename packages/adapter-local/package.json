@@ -1,0 +1,31 @@
+{
+  "name": "@meitheal/adapter-local",
+  "version": "0.0.0",
+  "description": "Local adapters: workspace on disk, atomic files, runner lock, clock.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24.16.0 <25"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@meitheal/adapter-sqlite": "workspace:*",
+    "@meitheal/contracts": "workspace:*",
+    "@meitheal/core": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

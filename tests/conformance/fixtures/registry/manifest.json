@@ -1,0 +1,23 @@
+{
+  "kind": "platform.conformance-fixture",
+  "formatVersion": 1,
+  "suite": "registry",
+  "hostedParity": "not-applicable",
+  "cases": [
+    {
+      "id": "reg-missing-dependency",
+      "group": "install",
+      "expect": { "ok": false, "errorCode": "VALIDATION_FAILED|NOT_FOUND" }
+    },
+    {
+      "id": "reg-uninstall-preserves-data",
+      "group": "lifecycle",
+      "expect": { "ok": true, "databasesRetained": true }
+    },
+    {
+      "id": "reg-schema-compat-adapter",
+      "group": "schemas",
+      "expect": { "ok": true, "notes": "v1 consumer on v2 physical via adapter" }
+    }
+  ]
+}

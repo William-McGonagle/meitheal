@@ -1,0 +1,25 @@
+{
+  "mode": "sample",
+  "anonymizationClaim": false,
+  "databaseAlias": "finance",
+  "tables": {
+    "invoices": [
+      {
+        "fld_id": "00000000-0000-4000-8000-00000000c001",
+        "fld_customer": "00000000-0000-4000-8000-00000000a001",
+        "fld_amount": 125000,
+        "fld_status": "open",
+        "fld_created": "2030-01-12T09:00:00.000Z",
+        "fld_paid_at": null
+      },
+      {
+        "fld_id": "00000000-0000-4000-8000-00000000c002",
+        "fld_customer": "00000000-0000-4000-8000-00000000a002",
+        "fld_amount": 48000,
+        "fld_status": "paid",
+        "fld_created": "2030-01-05T09:00:00.000Z",
+        "fld_paid_at": "2030-01-08T16:45:00.000Z"
+      }
+    ]
+  }
+}

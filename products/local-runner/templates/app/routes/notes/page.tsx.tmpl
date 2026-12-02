@@ -1,0 +1,75 @@
+/**
+ * /notes — default React guest page (ADR-0012).
+ * File routes are discovered at compile time; no defineView required.
+ */
+import { useEffect, useState } from 'react';
+import { useInvoke, useToast } from '@meitheal/guest/react';
+
+export const metadata = {
+  id: '__APP_ID__.notes.list',
+  title: 'Notes',
+  route: '/notes',
+};
+
+type NoteRow = { id: string; content: string };
+
+export default function Page() {
+  const invoke = useInvoke();
+  const toast = useToast();
+  const [content, setContent] = useState('');
+  const [lastId, setLastId] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    // Placeholder: replace with a list function when you add one.
+  }, []);
+
+  return (
+    <div
+      style={{
+        fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+        padding: 24,
+        maxWidth: 640,
+        margin: '0 auto',
+      }}
+    >
+      <h1 style={{ fontSize: 28, margin: '0 0 8px' }}>Notes</h1>
+      <p style={{ color: '#555', marginBottom: 16 }}>
+        Scaffolded React guest page for <code>__APP_ID__</code>.
+      </p>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          const text = content.trim();
+          if (!text || busy) return;
+          setBusy(true);
+          void invoke('__APP_ID__.create', { content: text })
+            .then((out) => {
+              const row = out as NoteRow;
+              setLastId(row.id);
+              setContent('');
+              toast('Note created', 'success');
+            })
+            .catch((err) => toast(err instanceof Error ? err.message : String(err), 'error'))
+            .finally(() => setBusy(false));
+        }}
+        style={{ display: 'flex', gap: 8 }}
+      >
+        <input
+          value={content}
+          onChange={(e) => setContent(e.target.value)}
+          placeholder="Write a note…"
+          style={{ flex: 1, padding: '8px 10px' }}
+        />
+        <button type="submit" disabled={busy || content.trim().length === 0}>
+          Create
+        </button>
+      </form>
+      {lastId ? (
+        <p style={{ marginTop: 12, color: '#666' }}>
+          Last id: <code>{lastId}</code>
+        </p>
+      ) : null}
+    </div>
+  );
+}

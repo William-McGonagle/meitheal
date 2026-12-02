@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+coverage/
+.platform/
+.platform-build/
+.platform-generated/
+.DS_Store
+*.log
+.pnpm-store/
+.demo-workspace/
+undefined/
+*.tgz
+.env
+.env.*
+!.env.example

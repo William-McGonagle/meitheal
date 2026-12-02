@@ -1,0 +1,102 @@
+# Phase 17.05 / 17.09 — provenance-ready SDK publish workflow.
+#
+# NOTHING is published automatically. Publishing requires a workflow_dispatch on a tagged commit
+# plus successful jobs and the GitHub Environment protection rule `npm-publish` (configure manual
+# approvers in the repo settings before first use).
+#
+# Intended path after owner license confirmation (17.07) and a real remote:
+#   1. gate + pack integrity
+#   2. manual approval on environment `npm-publish`
+#   3. `pnpm publish -r --filter <sdk-family> --access public --provenance`
+#
+# Do not enable this against a public registry until packages that must stay private are marked
+# private / changeset-ignored (see docs/releasing.md).
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Git tag to release from (must already exist), e.g. sdk-0.1.0'
+        required: true
+        type: string
+      confirm_publish:
+        description: 'Type PUBLISH to actually run pnpm publish --provenance (otherwise dry-run only)'
+        required: true
+        type: string
+        default: 'DRY_RUN'
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm gate
+      - run: pnpm package:sdk
+      - run: pnpm package:runner --verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-packs-${{ inputs.tag }}
+          path: |
+            .platform-build/packs/*
+            .platform-build/release/*.tar.gz
+            .platform-build/release/SHA256SUMS
+          if-no-files-found: error
+
+  publish-sdk:
+    needs: pack
+    runs-on: ubuntu-latest
+    # Manual approvers must be configured on this environment in GitHub repo settings.
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write # npm provenance (OIDC)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Publish SDK family (guarded)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: 'true'
+          CONFIRM: ${{ inputs.confirm_publish }}
+        run: |
+          set -euo pipefail
+          FILTERS=(
+            --filter @meitheal/contracts
+            --filter @meitheal/sdk
+            --filter @meitheal/manifest
+            --filter @meitheal/schema
+            --filter @meitheal/policy
+            --filter @meitheal/workflows
+            --filter @meitheal/ui-protocol
+            --filter @meitheal/ui
+          )
+          if [ "$CONFIRM" != "PUBLISH" ]; then
+            echo "confirm_publish=$CONFIRM — dry-run only (no registry write)."
+            pnpm publish -r "${FILTERS[@]}" --access public --dry-run --no-git-checks
+            exit 0
+          fi
+          echo "Publishing SDK family with npm provenance…"
+          pnpm publish -r "${FILTERS[@]}" --access public --no-git-checks --provenance

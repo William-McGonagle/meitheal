@@ -1,0 +1,9 @@
+dist
+node_modules
+pnpm-lock.yaml
+.turbo
+LOCAL_PLATFORM_BUILD_SPEC.md
+**/test/.tmp
+.demo-workspace
+.pnpm-store
+.platform-build

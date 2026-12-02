@@ -1,0 +1,34 @@
+{
+  "name": "@meitheal/adapter-sqlite",
+  "version": "0.0.0",
+  "description": "SQLite persistence (node:sqlite): control database, migration runner, dialect.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24.16.0 <25"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@meitheal/contracts": "workspace:*",
+    "@meitheal/core": "workspace:*",
+    "@meitheal/manifest": "workspace:*",
+    "@meitheal/policy": "workspace:*",
+    "@meitheal/query": "workspace:*",
+    "@meitheal/registry": "workspace:*",
+    "@meitheal/schema": "workspace:*"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@meitheal/ui-protocol",
+  "version": "0.0.0",
+  "description": "OPTIONAL / opt-in + shell control-plane protocol UI IR (versioned component trees). NOT required for React guests; default apps use @meitheal/guest/react. Still packed as an SDK-family member for opt-in consumers.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "LICENSE",
+    "dist",
+    "!dist/.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@meitheal/contracts": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

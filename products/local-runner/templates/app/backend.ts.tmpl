@@ -1,0 +1,11 @@
+/**
+ * Portable backend entry.
+ *
+ * Handlers are discovered from `functions/*` (ADR-0013). Optional overrides:
+ *   export const handlers = { 'my.fn': async (ctx, input) => … }
+ *
+ * Protocol UI (`@meitheal/ui` createViewSession / defineView) is opt-in — default apps
+ * use React guests under routes/ + slots/ with their own HTML/CSS (ADR-0012).
+ * Do not import Node built-ins or privileged packages.
+ */
+export {};

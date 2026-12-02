@@ -1,0 +1,30 @@
+{
+  "name": "@meitheal/ui",
+  "version": "0.0.0",
+  "description": "OPTIONAL / opt-in protocol UI authoring (serializable trees over @meitheal/ui-protocol). NOT the default for apps — scaffolds omit this; default apps use @meitheal/guest/react with own HTML/CSS. Shell control-plane may mount protocol trees.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "LICENSE",
+    "dist",
+    "!dist/.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@meitheal/contracts": "workspace:*",
+    "@meitheal/ui-protocol": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

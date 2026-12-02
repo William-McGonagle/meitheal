@@ -1,0 +1,35 @@
+{
+  "name": "@meitheal/compiler",
+  "version": "0.0.0",
+  "description": "Node-side app toolchain: project layout, trusted manifest extraction, esbuild bundling, portability checks, immutable artifacts and typegen driver.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24.16.0 <25"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@meitheal/contracts": "workspace:*",
+    "@meitheal/manifest": "workspace:*",
+    "@meitheal/schema": "workspace:*",
+    "@meitheal/policy": "workspace:*",
+    "@meitheal/workflows": "workspace:*",
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3",
+    "zod": "4.6.7"
+  }
+}

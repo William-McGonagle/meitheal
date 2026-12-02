@@ -1,0 +1,31 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "types": ["node"],
+    "tsBuildInfoFile": "dist/.tsbuildinfo"
+  },
+  "include": ["src"],
+  "exclude": ["**/*.wip"],
+  "references": [
+    {
+      "path": "../../packages/ui-protocol/tsconfig.build.json"
+    },
+    {
+      "path": "../../packages/contracts/tsconfig.build.json"
+    },
+    {
+      "path": "../../packages/core/tsconfig.build.json"
+    },
+    {
+      "path": "../../packages/sdk/tsconfig.build.json"
+    },
+    {
+      "path": "../../packages/adapter-sqlite/tsconfig.build.json"
+    },
+    {
+      "path": "../../packages/adapter-local/tsconfig.build.json"
+    }
+  ]
+}

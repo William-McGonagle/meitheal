@@ -1,0 +1,11 @@
+---
+description: Platform app engineering rules
+alwaysApply: true
+---
+
+- App id: `__APP_ID__`. Read exported `catalog.json` / `AGENTS.md` before inventing contracts.
+- Declare dependencies and requested grants in `app.ts`. Use `@meitheal/sdk` (and published contracts) only in runtime code.
+- Test before install. Unsupported features → `CAPABILITY_UNAVAILABLE`; never fabricate success.
+- Do not edit `.platform/` control databases or secrets. Do not import runner/adapter/compiler packages in app code.
+- Identity is derived at the trusted boundary — never from request payloads.
+- No cloud login / hosted infrastructure assumptions (local tool + SDK only).

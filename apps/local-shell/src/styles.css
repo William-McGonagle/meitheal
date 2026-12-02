@@ -1,0 +1,182 @@
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+
+/* Theme tokens are scoped to the <Theme> wrapper, so the app root paints the page background. */
+.shell-root {
+  min-height: 100vh;
+  background: var(--color-background-body);
+}
+
+.log-view {
+  margin: 0;
+  padding: 12px;
+  max-height: 70vh;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+}
+
+.data-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+}
+
+.cell-text,
+.cell-null {
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-null {
+  font-style: italic;
+}
+
+.schemas-catalog {
+  min-width: 240px;
+  max-width: 360px;
+  flex: 0 1 320px;
+}
+
+.schemas-detail {
+  min-width: 280px;
+  flex: 1 1 480px;
+}
+
+/* App full-bleed frame (catalog routes / Apps host). */
+.shell-app-frame {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+  box-sizing: border-box;
+}
+
+.shell-app-chrome {
+  margin-bottom: 1rem;
+}
+
+/* Cross-origin React guest (ADR-0012). Height comes from the HTML attribute (CSP-safe). */
+.shell-guest-frame {
+  width: 100%;
+  border: 0;
+  display: block;
+  background: transparent;
+}
+
+/* Remote UI host renderer (trusted; token-mapped only — never guest CSS). */
+.rui-root {
+  width: 100%;
+}
+
+.rui-max {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rui-max-sm {
+  max-width: 24rem;
+}
+
+.rui-max-md {
+  max-width: 36rem;
+}
+
+.rui-max-lg {
+  max-width: 48rem;
+}
+
+.rui-max-xl {
+  max-width: 64rem;
+}
+
+.rui-max-full {
+  max-width: none;
+}
+
+.rui-grid-cols-1 {
+  --rui-grid-cols: 1;
+}
+.rui-grid-cols-2 {
+  --rui-grid-cols: 2;
+}
+.rui-grid-cols-3 {
+  --rui-grid-cols: 3;
+}
+.rui-grid-cols-4 {
+  --rui-grid-cols: 4;
+}
+.rui-grid-cols-5 {
+  --rui-grid-cols: 5;
+}
+.rui-grid-cols-6 {
+  --rui-grid-cols: 6;
+}
+.rui-grid-cols-7 {
+  --rui-grid-cols: 7;
+}
+.rui-grid-cols-8 {
+  --rui-grid-cols: 8;
+}
+.rui-grid-cols-9 {
+  --rui-grid-cols: 9;
+}
+.rui-grid-cols-10 {
+  --rui-grid-cols: 10;
+}
+.rui-grid-cols-11 {
+  --rui-grid-cols: 11;
+}
+.rui-grid-cols-12 {
+  --rui-grid-cols: 12;
+}
+
+.rui-root :focus-visible {
+  outline: 2px solid var(--color-border-focus, Highlight);
+  outline-offset: 2px;
+}
+
+.rui-error {
+  padding: 8px 12px;
+  border: 1px solid rgba(180, 40, 40, 0.4);
+  border-radius: 6px;
+}
+
+.rui-form {
+  margin: 0;
+  width: 100%;
+}
+
+.rui-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.rui-table-caption {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary, GrayText);
+}
+
+.rui-grid {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rui-root *,
+  .rui-root *::before,
+  .rui-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "meitheal",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Meitheal — local platform where independent apps share one workspace",
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=24.16.0 <25",
+    "pnpm": ">=9.15.0 <10"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "gate": "pnpm check:boundaries && pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm check:sdk-consumer && pnpm check:publishable",
+    "check:sdk-consumer": "node scripts/check-sdk-consumer.mjs",
+    "check:publishable": "node scripts/check-publishable.mjs",
+    "package:sdk": "node scripts/check-publishable.mjs --out .platform-build/packs",
+    "package:runner": "node scripts/build-bundle.mjs",
+    "package:bundle": "node scripts/build-bundle.mjs",
+    "smoke:packaged": "node scripts/smoke-packaged.mjs --require-shell --offline-guard",
+    "smoke:offline": "node scripts/smoke-offline.mjs",
+    "scan:secrets": "node scripts/secret-scan.mjs",
+    "bench": "node scripts/bench/run.mjs",
+    "license:report": "node scripts/license-report.mjs",
+    "demo:reference": "node scripts/demo-reference-apps.mjs",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.1.0",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.4",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "turbo": "2.11.13",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

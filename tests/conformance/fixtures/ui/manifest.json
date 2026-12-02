@@ -1,0 +1,23 @@
+{
+  "kind": "platform.conformance-fixture",
+  "formatVersion": 1,
+  "suite": "ui",
+  "hostedParity": "not-applicable",
+  "cases": [
+    {
+      "id": "ui-mount-authorized",
+      "group": "session",
+      "expect": { "ok": true }
+    },
+    {
+      "id": "ui-mount-denied",
+      "group": "auth",
+      "expect": { "ok": false, "errorCode": "PERMISSION_DENIED" }
+    },
+    {
+      "id": "ui-slot-incompatible",
+      "group": "slots",
+      "expect": { "ok": false, "errorCode": "VALIDATION_FAILED|CONFLICT" }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@meitheal/registry",
+  "version": "0.0.0",
+  "description": "Portable app registry logic: dependency resolution, install/upgrade plans, release snapshots and activation state machine.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@meitheal/contracts": "workspace:*",
+    "@meitheal/manifest": "workspace:*",
+    "@meitheal/policy": "workspace:*",
+    "@meitheal/schema": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

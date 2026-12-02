@@ -1,0 +1,30 @@
+{
+  "name": "@meitheal/testkit",
+  "version": "0.0.0",
+  "description": "Public test utilities. Test doubles here are explicitly named and never used in production. Runner-backed helpers use real SQLite via an injected startRunner.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@meitheal/adapter-local": "workspace:*",
+    "@meitheal/adapter-sqlite": "workspace:*",
+    "@meitheal/contracts": "workspace:*",
+    "@meitheal/core": "workspace:*",
+    "@meitheal/workflows": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@meitheal/conformance",
+  "version": "0.0.0",
+  "description": "Reusable transport conformance suite. Runs against any runtime (local runner now, hosted later).",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "fixtures"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@meitheal/contracts": "workspace:*"
+  },
+  "peerDependencies": {
+    "vitest": "5.1.2"
+  },
+  "devDependencies": {
+    "@meitheal/core": "workspace:*",
+    "@meitheal/sdk": "workspace:*",
+    "@meitheal/testkit": "workspace:*",
+    "vitest": "5.1.2"
+  }
+}

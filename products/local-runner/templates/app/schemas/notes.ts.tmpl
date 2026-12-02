@@ -1,0 +1,17 @@
+import { defineSchema, table, t } from '@meitheal/schema';
+
+/** Example schema. Stable field/table IDs are versioned contracts — do not renumber casually. */
+export const notesSchema = defineSchema({
+  id: '__APP_ID__.notes',
+  version: '1.0.0',
+  tables: {
+    notes: table('notes', {
+      id: 'tbl_note',
+      primaryKey: ['fld_id'],
+      fields: {
+        id: t.uuid({ id: 'fld_id' }).unique().default('uuid'),
+        content: t.text({ id: 'fld_content' }),
+      },
+    }),
+  },
+});

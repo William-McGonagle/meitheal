@@ -1,0 +1,23 @@
+{
+  "kind": "platform.conformance-fixture",
+  "formatVersion": 1,
+  "suite": "events",
+  "hostedParity": "not-applicable",
+  "cases": [
+    {
+      "id": "evt-publish-deliver",
+      "group": "delivery",
+      "expect": { "ok": true, "atLeastOnce": true }
+    },
+    {
+      "id": "evt-dead-letter-replay",
+      "group": "replay",
+      "expect": { "ok": true, "explicitReplayOnly": true }
+    },
+    {
+      "id": "evt-fanout-bound",
+      "group": "bounds",
+      "expect": { "ok": false, "errorCode": "RESOURCE_EXHAUSTED" }
+    }
+  ]
+}

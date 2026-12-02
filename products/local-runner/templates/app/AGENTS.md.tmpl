@@ -1,0 +1,63 @@
+# Agent notes for `__APP_ID__`
+
+## What this project is
+
+A Platform application authored with `@meitheal/manifest` / `@meitheal/schema` / `@meitheal/sdk`.
+The local runner CLI operates on this tree; a running runner is **not** required for
+`platform app types|validate|build|inspect`.
+
+## Do
+
+- **Read generated / exported catalog first** (`platform catalog export` → `catalog.json`) before inventing contracts.
+- Declare dependencies and requested grants in `app.ts`; do not invent grants at runtime.
+- Edit `app.ts`, `schemas/`, `functions/`, `backend.ts`, `routes/`, `slots/`, and tests.
+- Author UI as React guests under `routes/**/page.tsx` and `slots/**/slot.tsx` with
+  `@meitheal/guest/react` (ADR-0012) and **your own HTML/CSS**. Do not put app JS on the shell origin.
+- Astryx is for the control-plane shell only. Apps may optionally add Astryx (or any CSS)
+  inside the guest iframe, or opt into `@meitheal/ui` protocol trees — neither is default.
+- Run `platform app types --trust` after changing schemas, functions, or the lockfile.
+- Run tests (`pnpm test` / `@meitheal/testkit`) **before** `platform app install`.
+- Run `platform app validate --trust` before `platform app build --trust`.
+- Keep contracts versioned: bump `version` fields when changing function/schema shapes.
+- Use only portable APIs in app/backend code (Web-standard / SDK).
+- Treat unsupported features as `CAPABILITY_UNAVAILABLE` — never fabricate success.
+
+## Do not
+
+- Import Node built-ins (`node:fs`, `child_process`, `path`, …) in app code.
+- Import privileged packages: `@meitheal/compiler`, `@meitheal/core`, `@meitheal/local-runner`,
+  `@meitheal/adapter-*`, `@meitheal/testkit` (in production entry points).
+- Edit `generated/platform/` by hand.
+- Edit `.platform/` control databases, secrets, tokens, or internal SQLite files.
+- Expect this CLI to run `pnpm`/`npm` for you — install dependencies yourself.
+- Invent cloud/account features; these commands are project-local only.
+- Accept actor/scope identity from request payloads (identity is derived at the trusted boundary).
+
+## Commands that exist today
+
+| Command | Purpose |
+| --- | --- |
+| `platform app types [--trust] [--check] [dir]` | Regenerate or check `generated/platform/` |
+| `platform app validate [--trust] [dir]` | Layout + manifest + typecheck + portability |
+| `platform app build [--trust] [--out <dir>] [dir]` | Immutable artifact |
+| `platform app inspect <artifact-dir>` | Verify artifact (no code execution) |
+| `platform catalog export [--out <dir>]` | Authorized workspace catalog + `AGENTS.md` |
+
+`--trust` is **required** whenever `app.ts` must be executed for extraction. The CLI prints
+the entry path that will run before proceeding.
+
+## Optional Cursor rule
+
+This scaffold includes `.cursor/rules/platform.mdc` with the same rules. Any coding agent can
+follow `AGENTS.md` without vendor-specific dependencies.
+
+## SDK install (unpublished packages)
+
+Scaffold metadata records `sdkSource` in `.platform/scaffold.json`.
+
+- **packs (default):** place `pnpm pack` tarballs under `.platform/packs/` named like
+  `meitheal-sdk-0.0.0.tgz`, then `pnpm install` / `npm install`.
+- **`--sdk-source registry`:** version pins (`0.0.0`) expecting a registry.
+- **`--sdk-source <path>`:** `file:` deps pointing at that directory's packs or package folders.
+
+See also `README.md`.

@@ -1,0 +1,29 @@
+{
+  "name": "@meitheal/compatibility",
+  "version": "0.0.0",
+  "description": "Portable adapter IR: derives and applies schema-version translations by stable IDs, with permission lineage.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@meitheal/contracts": "workspace:*",
+    "@meitheal/policy": "workspace:*",
+    "@meitheal/query": "workspace:*",
+    "@meitheal/schema": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "types": ["node"],
+    "tsBuildInfoFile": "dist/.tsbuildinfo"
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../contracts/tsconfig.build.json" },
+    { "path": "../core/tsconfig.build.json" },
+    { "path": "../policy/tsconfig.build.json" },
+    { "path": "../query/tsconfig.build.json" },
+    { "path": "../schema/tsconfig.build.json" }
+  ]
+}

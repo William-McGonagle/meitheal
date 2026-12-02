@@ -1,0 +1,30 @@
+{
+  "name": "@meitheal/local-shell",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Static browser workspace shell on the Astryx host, served by the local runner.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.17",
+    "@astryxdesign/theme-neutral": "0.7.17",
+    "@meitheal/contracts": "workspace:*",
+    "@meitheal/guest": "workspace:*",
+    "@meitheal/sdk": "workspace:*",
+    "@meitheal/ui-protocol": "workspace:*",
+    "@stylexjs/stylex": "0.19.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.17",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0"
+  }
+}

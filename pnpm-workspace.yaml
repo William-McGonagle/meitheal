@@ -1,0 +1,6 @@
+packages:
+  - 'packages/*'
+  - 'products/*'
+  - 'apps/*'
+  - 'tests/*'
+  - 'examples/*'

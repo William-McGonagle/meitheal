@@ -1,0 +1,54 @@
+{
+  "name": "@meitheal/local-runner",
+  "version": "0.0.0",
+  "description": "Meitheal local single-workspace runner and CLI (`meitheal` / `platform`).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "meitheal": "./dist/bin.js",
+    "platform": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "templates",
+    "src/exec/exec-host.mjs"
+  ],
+  "engines": {
+    "node": ">=24.16.0 <25"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"require('node:fs').chmodSync('dist/bin.js', 0o755); require('node:fs').mkdirSync('dist/exec',{recursive:true}); require('node:fs').copyFileSync('src/exec/exec-host.mjs','dist/exec/exec-host.mjs')\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@meitheal/adapter-local": "workspace:*",
+    "@meitheal/adapter-sqlite": "workspace:*",
+    "@meitheal/compatibility": "workspace:*",
+    "@meitheal/compiler": "workspace:*",
+    "@meitheal/contracts": "workspace:*",
+    "@meitheal/core": "workspace:*",
+    "@meitheal/manifest": "workspace:*",
+    "@meitheal/policy": "workspace:*",
+    "@meitheal/query": "workspace:*",
+    "@meitheal/registry": "workspace:*",
+    "@meitheal/schema": "workspace:*",
+    "@meitheal/sdk": "workspace:*",
+    "@meitheal/testkit": "workspace:*",
+    "@meitheal/ui": "workspace:*",
+    "@meitheal/ui-protocol": "workspace:*",
+    "@meitheal/workflows": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@meitheal/conformance": "workspace:*",
+    "vitest": "5.1.2"
+  }
+}

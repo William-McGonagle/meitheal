@@ -1,0 +1,34 @@
+{
+  "kind": "platform.conformance-fixture",
+  "formatVersion": 1,
+  "suite": "functions",
+  "description": "Function gateway expectations for local and future hosted adapters.",
+  "hostedParity": "not-applicable",
+  "cases": [
+    {
+      "id": "fn-echo-roundtrip",
+      "group": "invoke",
+      "expect": { "ok": true, "outputEqualsInput": true }
+    },
+    {
+      "id": "fn-unknown-not-found",
+      "group": "invoke",
+      "expect": { "ok": false, "errorCode": "NOT_FOUND" }
+    },
+    {
+      "id": "fn-version-mismatch",
+      "group": "versioning",
+      "expect": { "ok": false, "errorCode": "NOT_FOUND|VALIDATION_FAILED" }
+    },
+    {
+      "id": "fn-permission-denied",
+      "group": "auth",
+      "expect": { "ok": false, "errorCode": "PERMISSION_DENIED" }
+    },
+    {
+      "id": "fn-nested-delegation",
+      "group": "delegation",
+      "expect": { "ok": true, "notes": "Caller scope depth increases; intersection grants apply" }
+    }
+  ]
+}

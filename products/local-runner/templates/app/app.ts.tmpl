@@ -1,0 +1,24 @@
+import { defineApp } from '@meitheal/manifest';
+
+/**
+ * Application entry. `platform app types|validate|build` execute this file only
+ * after an explicit `--trust` approval (never implicitly).
+ *
+ * schemas/, functions/, interfaces/, routes/, slots/, and api/ are discovered
+ * from the filesystem (ADR-0010 / ADR-0013). List them here only to override.
+ */
+export const app = defineApp({
+  id: '__APP_ID__',
+  name: '__APP_NAME__',
+  version: '1.0.0',
+  sdk: '^0.0.0',
+  requires: [{ id: 'db' }],
+  // Optional; function access + views derive invoke/read grants automatically.
+  grants: [{ resource: 'db/notes/table/tbl_note', operations: ['create', 'read'] }],
+  entryPoints: {
+    backend: 'backend.ts',
+    migrations: [],
+  },
+});
+
+export default app;

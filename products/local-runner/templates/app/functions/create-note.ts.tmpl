@@ -1,0 +1,50 @@
+import { z } from 'zod';
+import { defineFunction } from '@meitheal/manifest';
+import type { DbTableClient, FunctionCtx } from '@meitheal/sdk';
+import { createDbClient, type DbTableMeta } from '@meitheal/sdk';
+
+/**
+ * Co-located contract + handler (ADR-0013). After `meitheal app types --trust`,
+ * prefer the generated `create…Db` factory from `generated/platform/`.
+ */
+const notesTables = {
+  notes: {
+    tableId: 'tbl_note',
+    primaryKey: ['id'],
+    fields: {
+      id: { id: 'fld_id', kind: 'uuid' as const, nullable: false },
+      content: { id: 'fld_content', kind: 'text' as const, nullable: false },
+    },
+  },
+} as const satisfies Readonly<Record<string, DbTableMeta>>;
+
+type NoteRecord = { id: string; content: string };
+type NotesClient = {
+  notes: DbTableClient<NoteRecord, NoteRecord, Partial<NoteRecord>, Partial<NoteRecord>, string>;
+};
+
+function newId(): string {
+  const c = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+  if (!c?.randomUUID) throw new Error('crypto.randomUUID is unavailable');
+  return c.randomUUID();
+}
+
+export const createNote = defineFunction({
+  id: '__APP_ID__.create',
+  version: '1.0.0',
+  input: z.object({ content: z.string().min(1) }),
+  output: z.object({ id: z.string() }),
+  access: { grants: [{ resource: 'db/notes/table/tbl_note', operations: ['create'] }] },
+  requires: [{ id: 'db' }],
+  // `defineFunction` types `ctx` as `unknown` (portable); narrow at the boundary.
+  handler: async (ctx, input) => {
+    const fctx = ctx as FunctionCtx;
+    const client = createDbClient<NotesClient>(
+      fctx.db('notes', '__APP_ID__.notes@1.0.0'),
+      notesTables,
+    );
+    const id = newId();
+    const written = await client.notes.create({ id, content: input.content });
+    return { id: written.row?.id ?? id };
+  },
+});

@@ -1,0 +1,84 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Mirrors `pnpm gate` plus 17.09 release-gate extras. NOTE: this workflow has never run on a
+  # remote (spec 01.01 / 17.01 / 17.09); the same commands are verified locally where the host allows
+  # (docs/progress.md, docs/platform-support.md).
+  gate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:boundaries
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+      - run: pnpm check:sdk-consumer
+      - run: pnpm check:publishable
+      # Dependency/license review; exits non-zero on a heuristic GPL/AGPL-style hit.
+      - run: pnpm license:report
+      # Changelog gate: fails when a publishable package changed without a changeset.
+      - if: github.event_name == 'pull_request'
+        run: pnpm changeset status --since=origin/${{ github.base_ref }}
+      # Secret / credential heuristic scan (not a hosted scanner).
+      - run: pnpm scan:secrets
+      # Black-box smoke of the built CLI after install, with the offline tripwire (best-effort).
+      # On Windows, packaged smoke skips POSIX permission / SIGKILL checks rather than faking pass.
+      - run: pnpm smoke:packaged
+      # Reference workspace E2E (export/import included). Skip on Windows until bundle/process gaps close.
+      - if: matrix.os != 'windows-latest'
+        run: pnpm --filter @meitheal/local-runner exec vitest run test/e2e-reference.test.ts --testTimeout=240000
+      # Full transport conformance suite.
+      - run: pnpm --filter @meitheal/conformance test
+      # Benchmark smoke — recorded, non-gating thresholds (docs/performance.md).
+      - run: pnpm bench
+        continue-on-error: true
+
+  # 17.06 / 17.09: build the platform-specific runner bundle and smoke the extracted tarball
+  # outside the checkout. Windows is excluded: build-bundle refuses win32 (POSIX launcher).
+  bundle:
+    needs: gate
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm package:runner --verify
+      - run: pnpm smoke:offline --skip-build
+      - run: pnpm package:sdk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-${{ matrix.os }}
+          path: |
+            .platform-build/release/*.tar.gz
+            .platform-build/release/SHA256SUMS
+            .platform-build/packs/*
+          if-no-files-found: error

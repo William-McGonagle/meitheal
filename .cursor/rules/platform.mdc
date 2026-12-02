@@ -1,0 +1,11 @@
+---
+description: Platform repository engineering rules
+alwaysApply: true
+---
+
+- Source of truth: `LOCAL_PLATFORM_BUILD_SPEC.md`. Track status in `docs/progress.md`; never tick an item without recorded acceptance evidence (commands + results).
+- Work in phase order, in tested vertical slices. Verify dependency APIs/licenses before adopting them; spec snippets are target APIs, not verified ones.
+- Dependency direction is enforced by `pnpm check:boundaries`. `@meitheal/contracts` and `@meitheal/sdk` are portable: no Node built-ins, SQLite, runner or cloud imports.
+- Unsupported features fail with `CAPABILITY_UNAVAILABLE`; never fabricate success. No in-memory production substitutes; test doubles are named `*Fixture*`/`createInProcess*` and live in `@meitheal/testkit`.
+- Identity is derived at the trusted boundary, never from request payloads. Default deny.
+- Phase gate before advancing: `pnpm gate`.
