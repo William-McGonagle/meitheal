@@ -1,6 +1,8 @@
-# Meitheal
-
-Local apps that share one workspace.
+<div align="center">
+  <img src=".github/meitheal-logo.png" alt="Meitheal" height="96" />
+  <h1>Meitheal</h1>
+  <p>Local apps that share one workspace.</p>
+</div>
 
 Meitheal is an open-source **local runner** and **application SDK**. You author schemas, functions, and React UI as ordinary packages; the runner provides SQLite, policy, jobs, events, and a trusted shell on loopback.
 
