@@ -1,0 +1,17 @@
+{
+  "name": "@fixtures/followup-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independently installed invoice follow-up workflow (Phase 16.04).",
+  "platform": {
+    "appId": "followup-workflow"
+  },
+  "dependencies": {
+    "@meitheal/contracts": "workspace:*",
+    "@meitheal/manifest": "workspace:*",
+    "@meitheal/sdk": "workspace:*",
+    "@meitheal/workflows": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

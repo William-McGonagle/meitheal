@@ -1,5 +1,5 @@
 /**
- * How a function, page, or HTTP API route authenticates its caller (ADR-0013).
+ * How a function, page, or HTTP API route authenticates its caller.
  *
  * - `session`: signed-in workspace member (default; absent means `session`).
  * - `api-key`: control-plane issued API key (never trusted from request payloads).

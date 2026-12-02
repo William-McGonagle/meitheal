@@ -1,14 +1,14 @@
 /**
- * HTTP API route dispatch under `/api/apps/<appId>/...` (ADR-0013 §5/§6).
+ * HTTP API route dispatch under `/api/apps/<appId>/...`.
  *
  * The runner matches the remaining path against the ACTIVE release's `manifest.httpRoutes`, authenticates
  * at this trusted boundary according to the route's `authMode`, then asks the supervised child to run the
  * compiled `httpRoutes["METHOD /template"]` handler (`http_invoke`). Identity never comes from the request:
  *
  * - `api-key` (route default): `Authorization: Bearer pak_…` → service principal; key must belong to the app
- *   and its scope must list the route id (or `*`).
+ * and its scope must list the route id (or `*`).
  * - `session`: browser cookie; non-safe methods also need own Origin + CSRF token; user needs
- *   `function/<routeId>` invoke (route ids share the function slug grammar).
+ * `function/<routeId>` invoke (route ids share the function slug grammar).
  * - `none`: anonymous; evaluated with installation grants only and audited as an anonymous system call.
  */
 

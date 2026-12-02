@@ -51,7 +51,7 @@ export interface DialectSemantics {
 }
 
 /**
- * Semantic decision table (spec 03.04). Exported as data so docs/tests can assert it.
+ * Semantic decision table (spec 03.04). Exported as data so tests can assert it.
  *
  * | Feature | Decision | SQLite | Postgres |
  * |---|---|---|---|

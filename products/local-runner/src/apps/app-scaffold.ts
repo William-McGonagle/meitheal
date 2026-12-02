@@ -342,12 +342,12 @@ export function scaffoldApp(options: {
       "lockfileVersion: '9.0'",
       '',
       'settings:',
-      '  autoInstallPeers: true',
-      '  excludeLinksFromLockfile: false',
+      ' autoInstallPeers: true',
+      ' excludeLinksFromLockfile: false',
       '',
       'importers:',
-      '  .:',
-      '    dependencies: {}',
+      ' .:',
+      ' dependencies: {}',
       '',
     ].join('\n'),
     written,
@@ -430,7 +430,7 @@ export function linkWorkspacePackages(projectDir: string, monorepoRoot: string):
     join(monorepoRoot, 'node_modules', 'zod'),
     join(monorepoRoot, 'packages', 'manifest', 'node_modules', 'zod'),
   ]);
-  // React guests (ADR-0012) — resolve from workspace or shell install.
+  // React guests — resolve from workspace or shell install.
   linkThirdParty('react', [
     join(monorepoRoot, 'node_modules', 'react'),
     join(monorepoRoot, 'node_modules', '.pnpm', 'react@19.3.1', 'node_modules', 'react'),

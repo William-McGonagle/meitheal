@@ -290,7 +290,7 @@ export async function extractManifest(
       },
     };
 
-    // ADR-0013: auto-discovered schemas/functions/interfaces/events/workflows + api/ routes.
+    // : auto-discovered schemas/functions/interfaces/events/workflows + api/ routes.
     // Loaded in-process like file routes — only reachable after trust approval above.
     const defs = await loadDiscoveredDefinitions(project);
     const apiRoutes = await loadApiRoutes(project);

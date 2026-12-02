@@ -55,7 +55,7 @@ export interface RegisteredFunction {
   readonly deadline: { readonly defaultMs: number; readonly maxMs: number };
   readonly resolvedDependencies: readonly ResolvedDependency[];
   readonly dependencyFunctionRanges: readonly { readonly id: string; readonly range: string }[];
-  /** Declared HTTP auth mode (ADR-0013). Absent ≡ `session`. */
+  /** Declared HTTP auth mode. Absent ≡ `session`. */
   readonly authMode?: AuthMode;
 }
 

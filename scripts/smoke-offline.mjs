@@ -25,7 +25,7 @@ const run = (cmd, cmdArgs, opts = {}) =>
 
 if (process.platform === 'win32') {
   console.error(
-    'smoke-offline: Windows bundling is not implemented (docs/platform-support.md). Skipping with exit 0 would hide the gap — fail instead.',
+    'smoke-offline: Windows bundling is not implemented. Skipping with exit 0 would hide the gap — fail instead.',
   );
   process.exit(1);
 }

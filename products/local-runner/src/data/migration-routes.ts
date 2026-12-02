@@ -23,7 +23,7 @@ import { parse, readJsonBody, send, sendError } from '../runtime/http-util.js';
 import type { Logger } from '../runtime/logger.js';
 
 /**
- * Data-migration administration (CLI only, behind the per-run admin key / ADR-0007).
+ * Data-migration administration (CLI only, behind the per-run admin key / ).
  * `platform migration plan` remains the DDL preview under schema-routes; these routes
  * drive the expand/backfill/validate/activate engine from `@meitheal/adapter-sqlite`.
  */

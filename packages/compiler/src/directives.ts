@@ -1,10 +1,10 @@
 /**
- * Next-like string directives at the top of a source file (ADR-0013):
+ * Next-like string directives at the top of a source file:
  *
  * ```ts
- * "use no-auth";   // public
- * "use api-key";   // control-plane API key
- * "use session";   // signed-in session (default for functions/pages)
+ * "use no-auth"; // public
+ * "use api-key"; // control-plane API key
+ * "use session"; // signed-in session (default for functions/pages)
  * ```
  *
  * Only the directive prologue is read — string-literal expression statements before the first

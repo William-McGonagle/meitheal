@@ -405,7 +405,7 @@ export async function buildManifest(app: AppDefinition): Promise<BuildManifestRe
     ...(extensionProvides.length > 0 ? { extensions: sortById(extensionProvides) } : {}),
   };
 
-  // Authors no longer repeat function access / invoke / view grants at app level (ADR-0013):
+  // Authors no longer repeat function access / invoke / view grants at app level:
   // requested grants = explicit app grants ∪ function access ∪ function invoke ∪ view read.
   const grants = deriveRequestedGrants({
     functionGrants: provides.functions.flatMap((f) => f.grants),

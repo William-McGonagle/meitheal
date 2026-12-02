@@ -107,7 +107,7 @@ export const audit = defineSchema({
   );
 }
 
-describe('extractManifest with file-discovered definitions (ADR-0013)', () => {
+describe('extractManifest with file-discovered definitions', () => {
   it('merges discovered schemas/functions/interfaces/httpRoutes and derives grants', async () => {
     const dir = makeTempProject('disc-extract');
     scaffoldDiscoveryApp(dir);
@@ -292,7 +292,7 @@ export default function Page() { return null; }
   }, 90_000);
 });
 
-describe('compileApp with synthesized backend (ADR-0013)', () => {
+describe('compileApp with synthesized backend', () => {
   async function compileFixture(
     name: string,
     opts: { removeBackend?: boolean; backendText?: string } = {},

@@ -212,7 +212,7 @@ export async function backupOpenControlDb(
 
 /**
  * Explicit control-DB upgrade: diagnose → refuse unrecoverable states → backup → migrate.
- * Non-destructive: never deletes user data; failing migrations roll back per ADR-0006.
+ * Non-destructive: never deletes user data; failing migrations roll back per .
  */
 export async function upgradeControlDb(
   options: ControlUpgradeOptions,

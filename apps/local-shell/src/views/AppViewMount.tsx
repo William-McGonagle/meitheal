@@ -18,7 +18,7 @@ export interface AppViewMountProps {
   readonly chrome?: 'host' | 'app';
 }
 
-/** Picks protocol RemoteViewPage vs React GuestFrame (ADR-0012). */
+/** Picks protocol RemoteViewPage vs React GuestFrame. */
 export function AppViewMount(props: AppViewMountProps) {
   const chrome = props.chrome ?? 'host';
   if (props.uiMode === 'react-guest' && props.guestUrl) {

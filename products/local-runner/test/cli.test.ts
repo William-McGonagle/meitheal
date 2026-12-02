@@ -66,7 +66,7 @@ describe('cli', () => {
       sqliteVersion: '3.53.0',
     });
     expect(withSqlite.find((c) => c.id === 'sqlite')?.status).toBe('ok');
-    // Unverified target stays warn; verified host (darwin-x64 per docs/os-matrix.md) is ok.
+    // Unverified target stays warn; verified host (darwin-x64) is ok.
     expect(withSqlite.find((c) => c.id === 'os-arch')?.status).toBe('warn');
     const verified = runDoctorChecks({
       nodeVersion: '24.16.0',

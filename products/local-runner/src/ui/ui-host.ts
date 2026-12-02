@@ -1,5 +1,5 @@
 /**
- * UI host: static shell assets + SPA deep-link fallback (ADR-0010).
+ * UI host: static shell assets + SPA deep-link fallback.
  * Control-plane APIs are not served here — the public gateway proxies those.
  */
 
@@ -37,7 +37,7 @@ export interface UiHostOptions {
   readonly shellDir: string | undefined;
   /** HTML entry within shellDir. Default `index.html` (control UI); apps UI uses `apps.html`. */
   readonly indexFile?: string;
-  /** Origins allowed in shell `frame-src` for React guests (ADR-0012). */
+  /** Origins allowed in shell `frame-src` for React guests. */
   readonly guestFrameOrigins?: readonly string[];
 }
 

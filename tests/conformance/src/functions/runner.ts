@@ -10,7 +10,7 @@ export interface FunctionConformanceOptions {
 
 /**
  * Portable function conformance harness. Publish for future hosted adapters.
- * Local pass is not hosted parity (ADR-0004).
+ * Local pass is not hosted parity.
  */
 export function runFunctionConformance(options: FunctionConformanceOptions): void {
   const manifest = loadConformanceFixture('functions');

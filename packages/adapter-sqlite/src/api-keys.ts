@@ -6,7 +6,7 @@ import { createGrant } from './grants.js';
 import type { Clock } from './identity.js';
 
 /**
- * Control-plane API keys (ADR-0013 §6). A key authenticates a non-human caller as a `service` principal.
+ * Control-plane API keys. A key authenticates a non-human caller as a `service` principal.
  * Only the SHA-256 of the full secret is stored; the secret is returned exactly once by `createApiKey`.
  * Identity is derived from the key at the trusted boundary — the app never sees or chooses it.
  * Default deny: a key with no matching scope entry authorizes nothing.

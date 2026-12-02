@@ -10,7 +10,7 @@
 //   dist/ templates/ src/        runner build (from `pnpm deploy --prod`)
 //   shell/                       built local shell, found by the runner at ../shell relative to dist/
 //   node_modules/                production dependencies, including the platform-specific esbuild binary
-//   LICENSE NOTICE THIRD_PARTY_LICENSES.json  redistribution notices
+//   LICENSE THIRD_PARTY_LICENSES.json THIRD_PARTY_NOTICES  redistribution notices
 //   bundle.json                  machine-readable manifest (versions, target, required Node)
 //
 // Honest scope: the bundle still needs a system Node matching `engines` (>=24.16.0 <25); it does NOT embed a
@@ -47,9 +47,7 @@ const run = (cmd, cmdArgs, cwd = root) =>
   execFileSync(cmd, cmdArgs, { cwd, stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' });
 
 if (process.platform === 'win32') {
-  console.error(
-    'package-runner: Windows bundling is not implemented or verified (docs/platform-support.md). Use a POSIX host.',
-  );
+  console.error('package-runner: Windows bundling is not implemented or verified. Use a POSIX host.');
   process.exit(1);
 }
 
@@ -97,9 +95,8 @@ chmodSync(join(stage, 'bin', 'meitheal'), 0o755);
 writeFileSync(join(stage, 'bin', 'platform'), launcher); // legacy alias
 chmodSync(join(stage, 'bin', 'platform'), 0o755);
 
-// 4. Notices.
+// 4. Notices (LICENSE + generated third-party inventory; no separate NOTICE/docs).
 cpSync(join(root, 'LICENSE'), join(stage, 'LICENSE'));
-cpSync(join(root, 'NOTICE'), join(stage, 'NOTICE'));
 // license-report exits 1 when a heuristic incompatibility is found; let that fail packaging.
 const licenseJson = run('node', [join(root, 'scripts', 'license-report.mjs'), '--json']);
 writeFileSync(join(stage, 'THIRD_PARTY_LICENSES.json'), licenseJson);
@@ -110,7 +107,7 @@ const noticeLines = [
   '',
   'This bundle includes third-party packages. SPDX/license metadata below comes from',
   'installed package.json fields (scripts/license-report.mjs). Some upstream tarballs',
-  'omit a LICENSE file even when package.json declares MIT — see docs/licensing.md.',
+  'omit a LICENSE file even when package.json declares MIT.',
   '',
 ];
 const deps = Array.isArray(licenseReport.dependencies) ? licenseReport.dependencies : [];
@@ -126,8 +123,6 @@ if (deps.length === 0) {
 }
 noticeLines.push('');
 writeFileSync(join(stage, 'THIRD_PARTY_NOTICES'), noticeLines.join('\n'));
-cpSync(join(root, 'docs', 'upgrade.md'), join(stage, 'UPGRADE.md'));
-cpSync(join(root, 'docs', 'platform-support.md'), join(stage, 'PLATFORM_SUPPORT.md'));
 
 // 5. Manifest.
 const manifest = {
@@ -138,7 +133,7 @@ const manifest = {
   builtWith: { node: process.versions.node },
   requires: { node: runnerPkg.engines.node },
   license: runnerPkg.license,
-  licenseStatus: 'MIT (owner confirmed 2026-12-01; docs/licensing.md)',
+  licenseStatus: 'MIT',
 };
 writeFileSync(join(stage, 'bundle.json'), JSON.stringify(manifest, null, 2) + '\n');
 

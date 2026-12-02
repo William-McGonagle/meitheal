@@ -332,7 +332,7 @@ function SignedIn({
     setPathname(path);
   };
 
-  // Resolve selection from URL (ADR-0010).
+  // Resolve selection from URL.
   const selection: ShellSelection = useMemo(() => {
     const platformView = parsePlatformPath(pathname);
     if (platformView !== undefined && IMPLEMENTED.has(platformView as ViewId)) {

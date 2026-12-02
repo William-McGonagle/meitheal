@@ -74,15 +74,15 @@ describe('runner lifecycle across real processes', () => {
     const dupFg = cli(['start', '--json']);
     expect(dupFg.code).toBe(1);
     expect(json(dupFg.out).error?.code).toBe('CONFLICT');
-    expect(await fetchHealth(port, 15_000)).toBeDefined(); // original unaffected
+    expect(await fetchHealth(port, 30_000)).toBeDefined(); // original unaffected
 
     const stop = cli(['stop', '--json']);
     expect(stop.code, stop.err + stop.out).toBe(0);
     expect(json(stop.out).data).toMatchObject({ wasRunning: true, pid: data.pid });
     expect(probeRunnerLock(workspacePaths(root)).held).toBe(false);
-    expect(await fetchHealth(port, 300)).toBeUndefined();
+    expect(await fetchHealth(port, 1_000)).toBeUndefined();
     expect(json(cli(['stop', '--json']).out).data).toMatchObject({ wasRunning: false });
-  }, 60_000);
+  }, 120_000);
 
   it('recovers from a SIGKILLed runner: no stale lock, new epoch, new pid', async () => {
     const first = json(cli(['start', '--background', '--json']).out).data as { pid: number };

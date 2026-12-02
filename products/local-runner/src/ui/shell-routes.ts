@@ -37,7 +37,7 @@ import { readReloadEpoch } from '../workspace/dev-overlay.js';
  */
 
 /**
- * Build shell CSP. When React guests are enabled, pass their origins so `frame-src` allowlists them (ADR-0012).
+ * Build shell CSP. When React guests are enabled, pass their origins so `frame-src` allowlists them.
  * Default keeps `frame-src 'none'` (pre-guest hardening).
  */
 export function buildShellCsp(guestFrameOrigins: readonly string[] = []): string {

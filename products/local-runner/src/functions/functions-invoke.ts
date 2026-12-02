@@ -89,7 +89,7 @@ export interface InvokeFunctionInput {
   readonly callStack?: readonly string[];
 }
 
-/** Trusted-side resolution of an `api/**\/route.ts` entry on the ACTIVE release (ADR-0013). */
+/** Trusted-side resolution of an `api/**\/route.ts` entry on the ACTIVE release. */
 export interface ResolvedHttpRoute {
   readonly routeId: string;
   readonly routeVersion: string;
@@ -117,7 +117,7 @@ export interface InvokeHttpRouteInput {
 
 export interface FunctionInvoker {
   invokeFunction(input: InvokeFunctionInput): Promise<JsonValue>;
-  /** Run a file-discovered HTTP route handler in the supervised child (ADR-0013). */
+  /** Run a file-discovered HTTP route handler in the supervised child. */
   invokeHttpRoute(input: InvokeHttpRouteInput): Promise<IpcHttpResponse>;
   asDispatcher(): DispatcherPort;
   recentLogs(limit?: number): readonly FunctionLogEntry[];

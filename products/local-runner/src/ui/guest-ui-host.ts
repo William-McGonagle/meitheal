@@ -1,5 +1,5 @@
 /**
- * Cross-origin guest asset host (ADR-0012).
+ * Cross-origin guest asset host.
  * Serves artifact UI SPA files on a distinct loopback origin from the shell.
  */
 
@@ -46,7 +46,7 @@ function guestCsp(shellOrigins: readonly string[]): string {
     "img-src 'self' data:",
     "font-src 'self'",
     "connect-src 'none'",
-    // Host pages nest contribution guests in `<Slot>` (same guest origin locally; ADR-0012).
+    // Host pages nest contribution guests in `<Slot>` (same guest origin locally; ).
     "frame-src 'self'",
     "object-src 'none'",
     "base-uri 'none'",

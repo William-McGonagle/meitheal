@@ -1,5 +1,5 @@
 /**
- * ADR-0012 React guest containment gate.
+ * React guest containment gate.
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -62,7 +62,7 @@ export const views = {};
 `,
 };
 
-describe('ADR-0012 guest UI containment', () => {
+describe(' guest UI containment', () => {
   const temps: string[] = [];
   let artifact: Awaited<ReturnType<typeof buildFixtureArtifact>>;
   let runner: RunningRunner | undefined;

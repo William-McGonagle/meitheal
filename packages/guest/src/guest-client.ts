@@ -36,7 +36,7 @@ function isNestedFrame(): boolean {
 
 /**
  * Guest-side bridge.
- * - Shell IO (invoke/navigate/toast) → `window.top` with `shellOrigin` (ADR-0012 nested slots).
+ * - Shell IO (invoke/navigate/toast) → `window.top` with `shellOrigin`.
  * - Ready / slotCallback / nested resize → `window.parent` with `parentOrigin`.
  * Never touches cookies or platform `/api/*`.
  */

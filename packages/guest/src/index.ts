@@ -1,5 +1,5 @@
 /**
- * @meitheal/guest — typed postMessage protocol for React guests (ADR-0012).
+ * @meitheal/guest — typed postMessage protocol for React guests.
  *
  * Guests never receive shell cookies and never call `/api/*` directly.
  * The trusted shell mediates invoke / navigate / toast after origin checks.

@@ -74,7 +74,7 @@ export interface ManifestProvides {
 }
 
 /**
- * File-discovered HTTP API route (`api/**\/route.ts`, ADR-0013).
+ * File-discovered HTTP API route (`api/**\/route.ts`, ).
  * `path` is relative to the app mount (`/api/apps/<appId>` on the local runner).
  */
 export interface ManifestHttpRoute {
@@ -109,7 +109,7 @@ export interface AppManifest {
   readonly configuration: readonly ConfigurationKey[];
   /** Mountable remote-UI views (Phase 10). Omitted or empty when none. */
   readonly views?: readonly ManifestViewDeclare[];
-  /** File-discovered HTTP API routes (ADR-0013). Omitted when none. */
+  /** File-discovered HTTP API routes. Omitted when none. */
   readonly httpRoutes?: readonly ManifestHttpRoute[];
   readonly entryPoints: EntryPoints;
   readonly provenance?: ManifestProvenance;

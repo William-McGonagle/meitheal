@@ -4,7 +4,7 @@
   "suite": "data",
   "description": "Portable data-gateway cases; expected outcomes are asserted by TypeScript runners, with this manifest listing case ids for hosted adapters.",
   "hostedParity": "not-applicable",
-  "hostedParityNote": "No hosted platform (ADR-0004). Local pass ≠ dialect parity.",
+  "hostedParityNote": "No hosted platform. Local pass ≠ dialect parity.",
   "cases": [
     { "id": "enc-null-roundtrip", "group": "encoding", "expect": "ok" },
     { "id": "enc-decimal-exact", "group": "encoding", "expect": "ok" },

@@ -216,7 +216,7 @@ try {
   console.log(
     `Not registry-published (ship via bundle): ${runner.name} depends on ${unpublished.length} internal ` +
       `packages that are not part of the SDK family (${internal.map((p) => p.name.replace('@meitheal/', '')).join(', ')}); ` +
-      'see docs/releasing.md.',
+      'see release workflow / changesets config.',
   );
 } finally {
   rmSync(work, { recursive: true, force: true });

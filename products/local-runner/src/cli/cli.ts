@@ -2,7 +2,7 @@ import { parseArgs, type ParseArgsConfig } from 'node:util';
 import { PlatformError, toWireError, type WireError } from '@meitheal/contracts';
 
 /**
- * Canonical CLI syntax (ADR-0003):  meitheal <group> [<subcommand>] [<positionals>] [--flags]
+ * Canonical CLI syntax: meitheal <group> [<subcommand>] [<positionals>] [--flags]
  * (`platform` remains a bin alias.) Global flags: --workspace <dir>, --json, --help.
  * Exit codes: 0 ok, 1 command failed, 2 usage error.
  * The command table is the single source of truth for both parsing and --help output.
@@ -77,7 +77,7 @@ export function helpText(binName: string, commands: readonly CommandDefinition[]
   const lines = commands
     .slice()
     .sort((a, b) => a.path.join(' ').localeCompare(b.path.join(' ')))
-    .map((c) => `  ${c.path.join(' ').padEnd(width)}  ${c.summary}`);
+    .map((c) => ` ${c.path.join(' ').padEnd(width)} ${c.summary}`);
   return [
     `Usage: ${binName} <command> [options]`,
     '',
@@ -85,9 +85,9 @@ export function helpText(binName: string, commands: readonly CommandDefinition[]
     ...lines,
     '',
     'Global options:',
-    '  --workspace <dir>  Operate on an explicit workspace directory (never guessed between workspaces)',
-    '  --json             Machine-readable output',
-    '  -h, --help         Show help',
+    ' --workspace <dir> Operate on an explicit workspace directory (never guessed between workspaces)',
+    ' --json Machine-readable output',
+    ' -h, --help Show help',
     '',
   ].join('\n');
 }

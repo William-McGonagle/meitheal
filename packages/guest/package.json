@@ -1,7 +1,7 @@
 {
   "name": "@meitheal/guest",
   "version": "0.0.0",
-  "description": "Cross-origin React guest bridge + React helpers (ADR-0012). Import `@meitheal/guest` in the shell; `@meitheal/guest/react` in app guests.",
+  "description": "Cross-origin React guest bridge + React helpers. Import `@meitheal/guest` in the shell; `@meitheal/guest/react` in app guests.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,

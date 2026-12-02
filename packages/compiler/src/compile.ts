@@ -43,7 +43,7 @@ export interface CompileResult {
   readonly diagnostics: readonly CompilerDiagnostic[];
   readonly backend: CompileBundle;
   readonly ui?: CompileBundle;
-  /** Guest SPA shell HTML (ADR-0012) when a UI entry is compiled. */
+  /** Guest SPA shell HTML when a UI entry is compiled. */
   readonly uiHtml?: string;
   readonly metafile: esbuild.Metafile;
 }
@@ -243,7 +243,7 @@ export async function compileApp(
   const hasFileUi = fileRoutes.pages.length > 0 || fileRoutes.slots.length > 0;
   let guestEntryAbs: string | undefined;
 
-  // ADR-0013: synthesize the backend wrapper whenever anything is file-discovered, so
+  // : synthesize the backend wrapper whenever anything is file-discovered, so
   // co-located function handlers and api/ routes are collected next to an optional backend.ts.
   if (hasFileUi || definitionFiles.functions.length > 0 || apiRouteFiles.length > 0) {
     const projectWrapper = join(outDir, 'backend.discovered.ts');
@@ -255,7 +255,7 @@ export async function compileApp(
   }
 
   if (hasFileUi) {
-    // Next-like pages/slots → one React guest SPA (ADR-0012).
+    // Next-like pages/slots → one React guest SPA.
     const merged = await loadAndMergeFileRoutes(project, options.manifest.views ?? [], []);
     guestEntryAbs = join(outDir, 'guest-entry.tsx');
     await writeGuestSpaEntry(project, guestEntryAbs, merged.pageMetas, merged.slotMetas);
@@ -318,7 +318,7 @@ export async function compileApp(
     const uiOut = join(outDir, 'ui.js');
     const uiPortability: CompilerDiagnostic[] = [];
     try {
-      // Browser guest SPA (ADR-0012). File routes always compile to this path.
+      // Browser guest SPA. File routes always compile to this path.
       const uiBundle = await bundleGuestEntry(project, uiEntryAbs, uiOut, sourcemap, uiPortability);
       diagnostics.push(...uiPortability);
       if (uiPortability.some((d) => d.severity === 'error')) {

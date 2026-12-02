@@ -56,7 +56,7 @@ export interface UiViewListItem {
   readonly route?: string;
   /** Interface this view implements (for composed surfaces). */
   readonly implementsInterface?: string;
-  /** ADR-0012 dual mode. Default protocol when omitted. */
+  /** dual mode. Default protocol when omitted. */
   readonly uiMode?: 'protocol' | 'react-guest';
   /** App version pin (needed to load guest assets). */
   readonly version?: string;
@@ -114,7 +114,7 @@ export interface UiServiceOptions {
   readonly workspaceId: WorkspaceId;
   readonly environmentId: EnvironmentId;
   readonly resolveInstallationId: (appId: string, version: string) => string | undefined;
-  /** Guest asset origin (ADR-0012). When unset, react-guest views omit guestUrl. */
+  /** Guest asset origin. When unset, react-guest views omit guestUrl. */
   readonly guestOrigin?: () => string | undefined;
   /** Shell origin used as postMessage target / query param for guests. */
   readonly shellOrigin?: () => string | undefined;

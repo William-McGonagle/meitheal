@@ -141,7 +141,7 @@ export async function exportAuthorizedCatalog(
       id: 'cloud.bridge',
       version: '1.0.0',
       status: 'unavailable',
-      reason: 'No hosted platform (ADR-0004 / ADR-0009); local disk bundles only',
+      reason: 'No hosted platform; local disk bundles only',
     },
   ];
 

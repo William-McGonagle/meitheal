@@ -74,7 +74,7 @@ describe('runner (in-process)', () => {
       error: { code: 'PERMISSION_DENIED' },
     });
     expect((await rawGet(r.port, '/healthz', { host: `127.0.0.1:1` })).status).toBe(421);
-    // Non-API paths fall through to the UI host SPA (ADR-0010 deep-link fallback).
+    // Non-API paths fall through to the UI host SPA.
     const missing = await rawGet(r.port, '/nope', { host: own });
     expect(missing.status).toBe(200);
     expect(missing.body).toMatch(/<!DOCTYPE html>|<html/i);

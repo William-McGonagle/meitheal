@@ -1,11 +1,11 @@
 /**
  * Merge file-discovered schemas / functions / interfaces / events / workflows / HTTP routes
- * into the manifest the `app.ts` child produced (ADR-0013).
+ * into the manifest the `app.ts` child produced.
  *
  * - Merge by id; the file-discovered definition wins. A warning is emitted only when it
- *   differs from an explicit `app.ts` entry (re-listing the same definition is silent).
+ * differs from an explicit `app.ts` entry (re-listing the same definition is silent).
  * - App-level requested grants are re-derived: explicit ∪ function access ∪ `function/<id>:invoke`
- *   ∪ `interface/<viewId>:read`.
+ * ∪ `interface/<viewId>:read`.
  */
 
 import {

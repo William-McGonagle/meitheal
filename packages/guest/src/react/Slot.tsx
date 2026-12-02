@@ -1,5 +1,5 @@
 /**
- * In-page multi-app composition point (ADR-0012).
+ * In-page multi-app composition point.
  * Renders active contributions as nested cross-origin iframes and pushes live
  * serializable props (+ bridged callbacks) into them.
  */

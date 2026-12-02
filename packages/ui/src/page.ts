@@ -19,7 +19,7 @@ export interface DefinePageInput<S extends Record<string, unknown>> extends Defi
   readonly route?: string;
   /** Marks this page as an implementation of an interface surface contract. */
   readonly implements?: { readonly interface: string; readonly range: string };
-  /** ADR-0012: `protocol` (default) or `react-guest`. */
+  /** : `protocol` (default) or `react-guest`. */
   readonly uiMode?: 'protocol' | 'react-guest';
 }
 
@@ -36,7 +36,7 @@ export interface DefinedPage<
 
 /**
  * Define a mountable page view for file-based routing.
- * Protocol pages produce serializable trees; `uiMode: 'react-guest'` is metadata for the shell (ADR-0012).
+ * Protocol pages produce serializable trees; `uiMode: 'react-guest'` is metadata for the shell.
  */
 export function definePage<S extends Record<string, unknown>>(
   input: DefinePageInput<S>,

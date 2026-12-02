@@ -1,5 +1,5 @@
 /**
- * Catalog-driven path matching for full-bleed app pages (ADR-0010).
+ * Catalog-driven path matching for full-bleed app pages.
  */
 
 export interface AppRouteEntry {

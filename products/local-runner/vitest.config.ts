@@ -5,10 +5,11 @@ export default defineConfig({
     exclude: ['**/node_modules/**'],
     // Most suites start real runners, real child processes and real SQLite files; under the
     // parallel `pnpm gate` load the 5 s / 10 s defaults produce false timeouts.
-    testTimeout: 60_000,
-    hookTimeout: 120_000,
+    // CI runners are slower and share CPU with the full monorepo gate; give real-process suites room.
+    testTimeout: process.env.CI ? 180_000 : 60_000,
+    hookTimeout: process.env.CI ? 180_000 : 120_000,
     // Each file may own a runner, child processes and SQLite files; cap concurrency so the suite
     // is not starved on busy machines.
-    maxWorkers: 4,
+    maxWorkers: process.env.CI ? 2 : 4,
   },
 });

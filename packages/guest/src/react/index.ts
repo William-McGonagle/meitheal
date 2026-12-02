@@ -1,5 +1,5 @@
 /**
- * @meitheal/guest/react — React helpers for ADR-0012 guest frames.
+ * @meitheal/guest/react — React helpers for guest frames.
  * Guests own their HTML/CSS; this package does not depend on Astryx.
  */
 

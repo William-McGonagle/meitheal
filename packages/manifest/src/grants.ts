@@ -124,7 +124,7 @@ export interface DeriveRequestedGrantsInput {
 }
 
 /**
- * Derive the app-level requested grants (ADR-0013):
+ * Derive the app-level requested grants:
  * explicit grants ∪ every function's access grants ∪ `function/<id>:invoke` ∪ `interface/<viewId>:read`.
  * Requested grants are still subject to owner approval at install.
  */

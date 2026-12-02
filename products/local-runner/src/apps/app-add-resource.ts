@@ -1,7 +1,7 @@
 /**
  * `platform app add resource <name>` — generate a CRUD vertical slice:
  * schema + list/get/create functions (co-located handlers) + list/detail pages + optional API route.
- * File discovery (ADR-0013) picks them up; no app.ts edits required.
+ * File discovery picks them up; no app.ts edits required.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -137,25 +137,25 @@ export function addResource(options: AddResourceOptions): AddResourceResult {
   const apiOneId = `${appId}.api.${plural}.one`;
 
   const fieldDefs = [
-    `        id: t.uuid({ id: 'fld_id' }).unique().default('uuid'),`,
-    `        name: t.text({ id: 'fld_name' }),`,
+    ` id: t.uuid({ id: 'fld_id' }).unique().default('uuid'),`,
+    ` name: t.text({ id: 'fld_name' }),`,
     ...extraFields.map(
-      (f, i) => `        ${f}: t.text({ id: 'fld_${shortId(f)}_${i}' }).nullable(),`,
+      (f, i) => ` ${f}: t.text({ id: 'fld_${shortId(f)}_${i}' }).nullable(),`,
     ),
   ].join('\n');
 
   const zodExtra = extraFields
-    .map((f) => `  ${f}: z.string().max(500).nullable().optional(),`)
+    .map((f) => ` ${f}: z.string().max(500).nullable().optional(),`)
     .join('\n');
-  const outExtra = extraFields.map((f) => `  ${f}: z.string().nullable(),`).join('\n');
-  const rowTypeExtra = extraFields.map((f) => `  ${f}: string | null;`).join('\n');
-  const createDataExtra = extraFields.map((f) => `      ${f}: input.${f} ?? null,`).join('\n');
+  const outExtra = extraFields.map((f) => ` ${f}: z.string().nullable(),`).join('\n');
+  const rowTypeExtra = extraFields.map((f) => ` ${f}: string | null;`).join('\n');
+  const createDataExtra = extraFields.map((f) => ` ${f}: input.${f} ?? null,`).join('\n');
   const tableMetaFields = [
-    `      id: { id: 'fld_id', kind: 'uuid' as const, nullable: false },`,
-    `      name: { id: 'fld_name', kind: 'text' as const, nullable: false },`,
+    ` id: { id: 'fld_id', kind: 'uuid' as const, nullable: false },`,
+    ` name: { id: 'fld_name', kind: 'text' as const, nullable: false },`,
     ...extraFields.map(
       (f, i) =>
-        `      ${f}: { id: 'fld_${shortId(f)}_${i}', kind: 'text' as const, nullable: true },`,
+        ` ${f}: { id: 'fld_${shortId(f)}_${i}', kind: 'text' as const, nullable: true },`,
     ),
   ].join('\n');
 

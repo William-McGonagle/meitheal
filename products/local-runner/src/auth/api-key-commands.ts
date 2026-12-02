@@ -3,7 +3,7 @@ import { adminCall } from '../runtime/admin-client.js';
 import { UsageError, type CommandContext, type CommandDefinition } from '../cli/cli.js';
 
 /**
- * `platform api-key …` — control-plane API keys for `authMode: 'api-key'` routes/functions (ADR-0013).
+ * `platform api-key …` — control-plane API keys for `authMode: 'api-key'` routes/functions.
  * Mirrors `platform grant` / `platform user`: goes through the runner's CLI-only admin channel, so it needs a
  * running runner and the owner-readable per-run admin key (no browser session is involved).
  */
@@ -41,7 +41,7 @@ const formatKey = (k: ApiKeyView): string => {
     ...k.scopes.routes.map((r) => `route:${r}`),
     ...k.scopes.functions.map((f) => `function:${f}`),
   ].join(',');
-  return `${k.id}  pak_${k.keyPrefix}…  ${k.name.padEnd(20)} ${state.padEnd(10)} [${scopes}]  last-used=${k.lastUsedAt ?? 'never'}`;
+  return `${k.id} pak_${k.keyPrefix}… ${k.name.padEnd(20)} ${state.padEnd(10)} [${scopes}] last-used=${k.lastUsedAt ?? 'never'}`;
 };
 
 export const apiKeyCommands: readonly CommandDefinition[] = [

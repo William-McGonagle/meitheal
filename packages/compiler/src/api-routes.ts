@@ -1,5 +1,5 @@
 /**
- * Discover Next-like HTTP API routes under `api/` (ADR-0013).
+ * Discover Next-like HTTP API routes under `api/`.
  *
  * `api/v1/customers/route.ts` → public path `/v1/customers` (the runner mounts it under
  * `/api/apps/<appId>`). `[id]` directories become `:id` params.

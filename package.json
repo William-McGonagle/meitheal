@@ -27,8 +27,9 @@
     "scan:secrets": "node scripts/secret-scan.mjs",
     "bench": "node scripts/bench/run.mjs",
     "license:report": "node scripts/license-report.mjs",
-    "demo:reference": "node scripts/demo-reference-apps.mjs",
-    "changeset": "changeset"
+    "changeset": "changeset",
+    "package:cli": "node scripts/package-cli-npm.mjs",
+    "publish:cli": "node scripts/package-cli-npm.mjs --publish"
   },
   "devDependencies": {
     "@changesets/cli": "3.1.0",

@@ -99,7 +99,7 @@ export interface BundleManifest {
 
 /**
  * Content that exists in the source workspace but is not exported. Counts only — file names and
- * contents are never listed. Currently: `ctx.storage` blobs (see docs/bundle-format.md).
+ * contents are never listed. Currently: `ctx.storage` blobs.
  */
 export interface BundleOmission {
   readonly kind: 'storage-blobs';

@@ -66,9 +66,9 @@ export interface DoctorCheck {
   message: string;
 }
 
-/** Initial target matrix from the spec. Promote an entry into VERIFIED_MATRIX only with evidence in docs/platform-support.md. */
+/** Initial target OS/arch matrix. Promote an entry into VERIFIED_MATRIX only with packaged smoke + gate evidence. */
 const TARGET_MATRIX = new Set(['darwin-arm64', 'darwin-x64', 'linux-x64', 'win32-x64']);
-/** Hosts that have passed packaged smoke + gate evidence (Phase 17.01). Keep in sync with docs/platform-support.md. */
+/** Hosts that have passed packaged smoke + gate evidence. */
 const VERIFIED_MATRIX = new Set(['darwin-x64']);
 
 export function runDoctorChecks(env: {
@@ -98,7 +98,7 @@ export function runDoctorChecks(env: {
       ? {
           id: 'os-arch',
           status: 'ok',
-          message: `${key} verified (see docs/platform-support.md)`,
+          message: `${key} verified`,
         }
       : TARGET_MATRIX.has(key)
         ? {

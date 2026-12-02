@@ -32,7 +32,7 @@ beforeAll(async () => {
   mkdirSync(shell, { recursive: true });
   writeFileSync(join(shell, 'index.html'), '<!doctype html><title>t</title>');
 
-  const src = join(MONOREPO_ROOT, 'examples', 'crm');
+  const src = join(MONOREPO_ROOT, 'products/local-runner/test/fixtures', 'crm');
   const project = makeTmpDir('crm-mini');
   dirs.push(project);
   cpSync(src, project, {

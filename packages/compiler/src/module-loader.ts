@@ -1,6 +1,6 @@
 /**
  * Shared helpers for loading authored modules (file routes, discovered definitions, API routes)
- * and walking source trees. Node-only; trusted-code execution (ADR-0010 / ADR-0013).
+ * and walking source trees. Node-only; trusted-code execution.
  */
 
 import { existsSync, readdirSync, statSync } from 'node:fs';

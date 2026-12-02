@@ -110,7 +110,7 @@ export interface InterfacesService {
   ): boolean;
   /**
    * Compose active contributions for an interface.
-   * Protocol hosts still mount trees; react-guest hosts return catalog composition (ADR-0012).
+   * Protocol hosts still mount trees; react-guest hosts return catalog composition.
    */
   preview(
     actor: { userId: string; roles: readonly string[] },

@@ -1,11 +1,11 @@
 /**
- * Auto-discover contract definitions by file convention (ADR-0013), like routes/slots:
+ * Auto-discover contract definitions by file convention, like routes/slots:
  *
- * - `schemas/**`    → exports branded `SchemaDefinition`
- * - `functions/**`  → exports branded `FunctionDefinition` (+ optional top-of-file auth directive)
+ * - `schemas/**` → exports branded `SchemaDefinition`
+ * - `functions/**` → exports branded `FunctionDefinition` (+ optional top-of-file auth directive)
  * - `interfaces/**` → exports branded `InterfaceDefinition`
- * - `events/**`     → exports branded `EventDefinition`
- * - `workflows/**`  → exports branded `WorkflowRefDefinition` or `WorkflowDefinition` (wrapped)
+ * - `events/**` → exports branded `EventDefinition`
+ * - `workflows/**` → exports branded `WorkflowRefDefinition` or `WorkflowDefinition` (wrapped)
  *
  * Discovery is by file location; definitions are recognised by their `__brand` at load time.
  * Test files (`*.test.*`, `*.spec.*`, `__tests__/`) and declaration files are skipped.

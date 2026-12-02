@@ -1,7 +1,7 @@
 import type { Migration } from './migrate.js';
 
 /**
- * Control database schema (runner-owned metadata). Plain SQL migrations with checksums (ADR-0006).
+ * Control database schema (runner-owned metadata). Plain SQL migrations with checksums.
  * Once a migration ships it is immutable: change the schema with a new migration.
  * Queue / workflow / schedule tables are added by their own phases (12.x).
  * All timestamps are UTC RFC 3339 with milliseconds (24 chars); JSON columns are validated.
@@ -800,7 +800,7 @@ VALUES
 `;
 
 /**
- * ADR-0013 — control-plane API keys. Only the SHA-256 of the full secret is stored; the secret is shown once
+ * — control-plane API keys. Only the SHA-256 of the full secret is stored; the secret is shown once
  * at creation. Each key maps to a `service` principal (identity is derived from the key at the trusted
  * boundary, never from request payloads). Owners already hold `workspace/*`, so no extra built-in grant is
  * seeded: key management runs over the admin channel.

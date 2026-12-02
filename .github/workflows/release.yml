@@ -10,7 +10,7 @@
 #   3. `pnpm publish -r --filter <sdk-family> --access public --provenance`
 #
 # Do not enable this against a public registry until packages that must stay private are marked
-# private / changeset-ignored (see docs/releasing.md).
+# private / changeset-ignored.
 name: release
 
 on:
@@ -46,14 +46,7 @@ jobs:
       - run: pnpm gate
       - run: pnpm package:sdk
       - run: pnpm package:runner --verify
-      - uses: actions/upload-artifact@v4
-        with:
-          name: release-packs-${{ inputs.tag }}
-          path: |
-            .platform-build/packs/*
-            .platform-build/release/*.tar.gz
-            .platform-build/release/SHA256SUMS
-          if-no-files-found: error
+      # Packs land under .platform-build/ (gitignored); not uploaded to GitHub Artifacts.
 
   publish-sdk:
     needs: pack

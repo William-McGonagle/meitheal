@@ -1,6 +1,6 @@
 /**
  * Composed interface page: host view only.
- * Slot contributions are nested inside the host guest via in-page `<Slot>` (ADR-0012).
+ * Slot contributions are nested inside the host guest via in-page `<Slot>`.
  */
 import { useMemo } from 'react';
 import { Banner } from '@astryxdesign/core/Banner';

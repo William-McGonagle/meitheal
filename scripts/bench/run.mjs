@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Phase 17.04 — realistic-fixture benchmarks. NOT part of `pnpm gate`.
- * Thresholds are generous for heavily loaded machines; see docs/performance.md.
+ * Thresholds are generous for heavily loaded machines.
  */
 import { mkdtempSync, rmSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { request } from 'node:http';

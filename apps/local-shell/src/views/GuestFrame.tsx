@@ -1,5 +1,5 @@
 /**
- * Cross-origin React guest host (ADR-0012).
+ * Cross-origin React guest host.
  * App JS never runs on the shell origin; platform IO goes through postMessage → shell APIs.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';

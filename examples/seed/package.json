@@ -1,6 +1,0 @@
-{
-  "name": "@examples/seed",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Synthetic seed fixtures for Phase 16 reference workspace (not an installable app)."
-}

@@ -59,7 +59,7 @@ describe('static shell', () => {
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toMatch(/text\/html/);
     expect(String(res.body)).toContain('<title>Apps</title>');
-    // ADR-0012: shell allowlists the guest origin in frame-src (default SHELL_CSP keeps frame-src 'none').
+    // : shell allowlists the guest origin in frame-src (default SHELL_CSP keeps frame-src 'none').
     expect(res.headers['content-security-policy']).toContain(
       `frame-src http://127.0.0.1:${runner.guestPort}`,
     );

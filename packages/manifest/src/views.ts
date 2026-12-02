@@ -8,7 +8,7 @@ import { isValidBoundedRange } from './semver-range.js';
  * Declared mountable view for shell discovery (Phase 10).
  * View `id` matches policy resource `interface/<id>` (read) and the backend `defineView` id.
  */
-/** How the shell mounts this view (ADR-0012). Default `protocol`. */
+/** How the shell mounts this view. Default `protocol`. */
 export type ManifestViewUiMode = 'protocol' | 'react-guest';
 
 export interface ManifestViewDeclare {
@@ -17,7 +17,7 @@ export interface ManifestViewDeclare {
   readonly navLabel?: string;
   /**
    * Browser path for full-bleed app pages (`/customers/:customerId`).
-   * Derived from routes/.../page.tsx file layout when using file-based routing (ADR-0010).
+   * Derived from routes/.../page.tsx file layout when using file-based routing.
    */
   readonly route?: string;
   /**
@@ -31,7 +31,7 @@ export interface ManifestViewDeclare {
    */
   readonly uiMode?: ManifestViewUiMode;
   /**
-   * Page auth mode from a `"use no-auth"` / `"use session"` file directive (ADR-0013).
+   * Page auth mode from a `"use no-auth"` / `"use session"` file directive.
    * Omitted ≡ `session`. Persisted only when it differs from the default.
    */
   readonly authMode?: AuthMode;

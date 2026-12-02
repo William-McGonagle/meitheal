@@ -1,5 +1,5 @@
 /**
- * ADR-0013 runner wiring: control-plane API keys, `/api/apps/<appId>/…` dispatch, and `authMode`
+ * runner wiring: control-plane API keys, `/api/apps/<appId>/…` dispatch, and `authMode`
  * enforcement on `POST /api/functions/invoke`. Real runner + real child process + real compiler artifact.
  * No secrets are committed: every key is minted at runtime into a temp workspace.
  */
@@ -210,7 +210,7 @@ describe('lookupHttpRoute', () => {
   });
 });
 
-describe('ADR-0013 runner wiring', () => {
+describe(' runner wiring', () => {
   let root: string;
   let runner: RunningRunner;
   let adminKey: string;

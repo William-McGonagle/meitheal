@@ -106,7 +106,7 @@ export interface RunnerOptions {
    */
   controlPort?: number;
   /**
-   * Public **guest UI** port (cross-origin React guest assets, ADR-0012). 0 = OS-assigned (default).
+   * Public **guest UI** port (cross-origin React guest assets, ). 0 = OS-assigned (default).
    */
   guestPort?: number;
   logger?: Logger;
@@ -757,7 +757,7 @@ export async function startRunner(options: RunnerOptions): Promise<RunningRunner
         ? {}
         : { maxInFlight: options.maxInFlightInvocations }),
     });
-    // Control-plane owns /api shell JSON; UI host owns static assets (ADR-0010).
+    // Control-plane owns /api shell JSON; UI host owns static assets.
     live.shell = createShellRoutes({
       db: opened.db,
       policy,

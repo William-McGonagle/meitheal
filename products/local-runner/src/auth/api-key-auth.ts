@@ -1,5 +1,5 @@
 /**
- * Trusted-boundary API key authentication (ADR-0013 §6). The key is resolved to a `service` principal here;
+ * Trusted-boundary API key authentication. The key is resolved to a `service` principal here;
  * request payloads never choose identity. Missing/invalid/revoked/expired keys are indistinguishable
  * (`UNAUTHENTICATED`).
  */

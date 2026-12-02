@@ -43,7 +43,7 @@ export type UiIpcHostEvent =
     };
 
 /**
- * Trusted-side HTTP request projection passed to `httpRoutes` handlers (ADR-0013).
+ * Trusted-side HTTP request projection passed to `httpRoutes` handlers.
  * Built by the runner after authentication; headers are an allow-listed subset (never credentials).
  */
 export interface IpcHttpRequest {

@@ -7,7 +7,7 @@
  * verify records retained → workspace export/import round-trip (snapshot+artifacts)
  * and serve the same data from the imported workspace.
  *
- * Apps are built from `examples/*` with the real compiler (public SDK packages only).
+ * Apps are built from `test/fixtures/*` with the real compiler (public SDK packages only).
  * Browser shell walkthrough is owned separately (not asserted here).
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -33,7 +33,7 @@ import { apiHeaders, browserSession } from './ui-helpers.js';
 
 const T = 240_000;
 const INSTALL_FLAGS = ['--approve-all-requested-grants', '--approve-all-proposed-schemas'];
-const EXAMPLES = join(MONOREPO_ROOT, 'examples');
+const FIXTURES = join(MONOREPO_ROOT, 'products/local-runner/test/fixtures');
 
 const dirs: string[] = [];
 const runners: RunningRunner[] = [];
@@ -89,10 +89,10 @@ async function admin(method: string, path: string, body?: unknown) {
   });
 }
 
-async function buildExample(name: string): Promise<string> {
-  const src = join(EXAMPLES, name);
-  expect(existsSync(join(src, 'app.ts')), `missing examples/${name}`).toBe(true);
-  const d = makeTmpDir(`ex-${name}`);
+async function buildFixture(name: string): Promise<string> {
+  const src = join(FIXTURES, name);
+  expect(existsSync(join(src, 'app.ts')), `missing fixture ${name}`).toBe(true);
+  const d = makeTmpDir(`fx-${name}`);
   dirs.push(d);
   cpSync(src, d, { recursive: true });
   writeFileSync(join(d, 'pnpm-lock.yaml'), "lockfileVersion: '9.0'\n");
@@ -168,11 +168,11 @@ beforeAll(async () => {
   expect((await admin('POST', '/_admin/databases', { alias: 'finance' })).status).toBe(201);
 
   art = {
-    crm: await buildExample('crm'),
-    notes: await buildExample('notes'),
-    invoicing: await buildExample('invoicing'),
-    followup: await buildExample('followup-workflow'),
-    crmV2: await buildExample('crm-v2'),
+    crm: await buildFixture('crm'),
+    notes: await buildFixture('notes'),
+    invoicing: await buildFixture('invoicing'),
+    followup: await buildFixture('followup-workflow'),
+    crmV2: await buildFixture('crm-v2'),
   };
 
   // Workflow IR must be present in the follow-up artifact (Phase 12 gap fix).

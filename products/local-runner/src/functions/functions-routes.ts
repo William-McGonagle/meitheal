@@ -1,9 +1,9 @@
 /**
  * Function HTTP surfaces:
- * - `POST /api/functions/invoke` — enforced per the function's declared `authMode` (ADR-0013):
- *   `session` (default): session + CSRF; optional `as` persona only in testMode.
- *   `api-key`: `Authorization: Bearer pak_…`, key must belong to the function's app and scope it.
- *   `none`: anonymous; requires an approved installation `invoke` grant; evaluated with installation grants only.
+ * - `POST /api/functions/invoke` — enforced per the function's declared `authMode`:
+ * `session` (default): session + CSRF; optional `as` persona only in testMode.
+ * `api-key`: `Authorization: Bearer pak_…`, key must belong to the function's app and scope it.
+ * `none`: anonymous; requires an approved installation `invoke` grant; evaluated with installation grants only.
  * - `/_admin/functions/invoke` and `/_admin/functions/logs` (CLI admin key)
  */
 

@@ -7,7 +7,7 @@ import { resolveInsideRoot } from './paths.js';
 /**
  * Conventional application directories (present as dirs when used).
  * `schemas`, `functions`, `interfaces`, `events`, `workflows` and `api` ARE scanned for
- * definitions / HTTP routes (ADR-0013), alongside `routes` and `slots` (ADR-0010).
+ * definitions / HTTP routes, alongside `routes` and `slots`.
  */
 export const CONVENTIONAL_DIRS = [
   'schemas',
@@ -75,7 +75,7 @@ function findLockfile(rootDir: string): {
 
 /**
  * Resolve the conventional app tree with explicit entry points.
- * Only validates layout presence; definition discovery happens in extract/compile (ADR-0013).
+ * Only validates layout presence; definition discovery happens in extract/compile.
  */
 export function resolveProject(dir: string): ProjectLayout {
   const diagnostics: CompilerDiagnostic[] = [];

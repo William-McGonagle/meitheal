@@ -422,7 +422,7 @@ describe('phase14 hot reload + broken build recovery (14.02, 14.10)', () => {
     } finally {
       overlay.stop();
     }
-  }, 60_000);
+  }, 180_000);
 });
 
 describe('phase14 file watching (14.02)', () => {

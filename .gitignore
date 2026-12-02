@@ -1,17 +1,35 @@
+# Dependencies
 node_modules/
+.pnpm-store/
+
+# Build outputs
 dist/
+build/
+out/
 .turbo/
 *.tsbuildinfo
-coverage/
-.platform/
+
+# Packaged / release artifacts
 .platform-build/
+.platform/
 .platform-generated/
+*.tgz
+*.tar.gz
+*.zip
+
+# Test / coverage / reports
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+.vitest/
+evidence/
+
+# Local / editor
 .DS_Store
 *.log
-.pnpm-store/
-.demo-workspace/
-undefined/
-*.tgz
 .env
 .env.*
 !.env.example
+.demo-workspace/
+undefined/

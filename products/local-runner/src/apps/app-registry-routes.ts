@@ -16,7 +16,7 @@ import { parse, readJsonBody, send, sendError } from '../runtime/http-util.js';
 import type { Logger } from '../runtime/logger.js';
 
 /**
- * App/release administration (CLI only, admin channel / ADR-0007).
+ * App/release administration (CLI only, admin channel / ).
  * Plans execute nothing; apply re-plans server-side and requires an exact digest match.
  */
 
