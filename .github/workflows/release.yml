@@ -1,41 +1,46 @@
-# Phase 17.05 / 17.09 — provenance-ready SDK publish workflow.
+# Create a GitHub Release (sidebar → Releases) and publish packages to
+# GitHub Packages (sidebar → Packages) plus optional npmjs publish.
 #
-# NOTHING is published automatically. Publishing requires a workflow_dispatch on a tagged commit
-# plus successful jobs and the GitHub Environment protection rule `npm-publish` (configure manual
-# approvers in the repo settings before first use).
-#
-# Intended path after owner license confirmation (17.07) and a real remote:
-#   1. gate + pack integrity
-#   2. manual approval on environment `npm-publish`
-#   3. `pnpm publish -r --filter <sdk-family> --access public --provenance`
-#
-# Do not enable this against a public registry until packages that must stay private are marked
-# private / changeset-ignored.
+# Triggers:
+#   - push of a version tag: v0.0.2
+#   - workflow_dispatch with tag + optional PUBLISH for npmjs
 name: release
 
 on:
+  push:
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Git tag to release from (must already exist), e.g. sdk-0.1.0'
-        required: true
+        description: 'Existing git tag to release from (e.g. v0.0.2). Leave empty to use the pushed tag.'
+        required: false
         type: string
-      confirm_publish:
-        description: 'Type PUBLISH to actually run pnpm publish --provenance (otherwise dry-run only)'
+      confirm_npm_publish:
+        description: 'Type PUBLISH to also publish SDK family to registry.npmjs.org (otherwise skip npmjs).'
         required: true
         type: string
         default: 'DRY_RUN'
 
 permissions:
-  contents: read
+  contents: write
+  packages: write
+  id-token: write
+
+env:
+  CI: true
 
 jobs:
   pack:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: refs/tags/${{ inputs.tag }}
+          ref: ${{ inputs.tag || github.ref }}
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
@@ -46,20 +51,110 @@ jobs:
       - run: pnpm gate
       - run: pnpm package:sdk
       - run: pnpm package:runner --verify
-      # Packs land under .platform-build/ (gitignored); not uploaded to GitHub Artifacts.
+      - run: pnpm package:cli
+        if: matrix.os == 'ubuntu-latest' || matrix.os == 'macos-latest'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.os }}
+          path: |
+            .platform-build/packs/*
+            .platform-build/release/*.tar.gz
+            .platform-build/release/SHA256SUMS
+            .platform-build/npm-cli/meitheal-*.tgz
+          if-no-files-found: error
 
-  publish-sdk:
+  github-release:
     needs: pack
     runs-on: ubuntu-latest
-    # Manual approvers must be configured on this environment in GitHub repo settings.
-    environment: npm-publish
-    permissions:
-      contents: read
-      id-token: write # npm provenance (OIDC)
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: refs/tags/${{ inputs.tag }}
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ inputs.tag || github.ref_name }}"
+          TAG="${TAG#refs/tags/}"
+          NOTES="$(printf '%s\n' \
+            "## Meitheal ${TAG}" \
+            "" \
+            "- CLI tarball: install with \`npm i -g ./meitheal-*.tgz\` or from npmjs once published" \
+            "- Platform bundles: extract and link \`bin/meitheal\` onto PATH" \
+            "- SDK family packs: for offline app scaffolds" \
+            "" \
+            "Requires Node \`>=24.16.0 <25\`."
+          )"
+          # Collect release assets (ignore missing globs).
+          shopt -s nullglob
+          ASSETS=(artifacts/*)
+          if [ ${#ASSETS[@]} -eq 0 ]; then
+            echo "No artifacts to attach" >&2
+            exit 1
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" --title "Meitheal ${TAG}" --notes "$NOTES"
+          fi
+
+  github-packages:
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-ubuntu-latest
+          path: artifacts
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://npm.pkg.github.com
+          scope: '@william-mcgonagle'
+      - name: Publish CLI to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TGZ=$(find artifacts -name 'meitheal-*.tgz' | head -1)
+          if [ -z "$TGZ" ]; then echo "CLI tarball missing from artifacts" >&2; exit 1; fi
+          # GitHub Packages requires an owner-scoped name. Republish the packed
+          # CLI under @william-mcgonagle/meitheal so it appears under Packages.
+          mkdir -p ghpkg && tar -xzf "$TGZ" -C ghpkg
+          node <<'NODE'
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('ghpkg/package/package.json', 'utf8'));
+          pkg.name = '@william-mcgonagle/meitheal';
+          pkg.publishConfig = { registry: 'https://npm.pkg.github.com' };
+          fs.writeFileSync('ghpkg/package/package.json', JSON.stringify(pkg, null, 2) + '\n');
+          NODE
+          cd ghpkg/package
+          npm publish --access public
+
+  publish-npmjs:
+    needs: pack
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_npm_publish == 'PUBLISH'
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
@@ -69,27 +164,28 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - name: Publish SDK family (guarded)
+      - name: Publish SDK family to npmjs
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
-          CONFIRM: ${{ inputs.confirm_publish }}
         run: |
           set -euo pipefail
-          FILTERS=(
-            --filter @meitheal/contracts
-            --filter @meitheal/sdk
-            --filter @meitheal/manifest
-            --filter @meitheal/schema
-            --filter @meitheal/policy
-            --filter @meitheal/workflows
-            --filter @meitheal/ui-protocol
-            --filter @meitheal/ui
-          )
-          if [ "$CONFIRM" != "PUBLISH" ]; then
-            echo "confirm_publish=$CONFIRM — dry-run only (no registry write)."
-            pnpm publish -r "${FILTERS[@]}" --access public --dry-run --no-git-checks
-            exit 0
-          fi
-          echo "Publishing SDK family with npm provenance…"
-          pnpm publish -r "${FILTERS[@]}" --access public --no-git-checks --provenance
+          pnpm publish -r \
+            --filter @meitheal/contracts \
+            --filter @meitheal/sdk \
+            --filter @meitheal/manifest \
+            --filter @meitheal/schema \
+            --filter @meitheal/policy \
+            --filter @meitheal/workflows \
+            --filter @meitheal/guest \
+            --access public \
+            --no-git-checks \
+            --provenance
+      - name: Publish CLI to npmjs
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          pnpm package:cli
+          cd .platform-build/npm-cli/meitheal
+          npm publish --access public

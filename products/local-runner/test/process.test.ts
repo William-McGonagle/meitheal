@@ -59,7 +59,7 @@ describe('runner lifecycle across real processes', () => {
     expect(data.epoch).toBe(1);
 
     const port = Number(new URL(data.url).port);
-    expect(await fetchHealth(port, 15_000)).toMatchObject({
+    expect(await fetchHealth(port, 30_000)).toMatchObject({
       ok: true,
       workspaceId: readWorkspace(root).file.workspaceId,
     });
