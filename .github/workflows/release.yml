@@ -88,13 +88,13 @@ jobs:
             "" \
             "Requires Node \`>=24.16.0 <25\`."
           )"
-          # Collect release assets (ignore missing globs).
-          shopt -s nullglob
-          ASSETS=(artifacts/*)
+          # Attach files only — download-artifact may nest directories (e.g. packs/).
+          mapfile -t ASSETS < <(find artifacts -type f | sort)
           if [ ${#ASSETS[@]} -eq 0 ]; then
             echo "No artifacts to attach" >&2
             exit 1
           fi
+          printf 'Attaching %s assets\n' "${#ASSETS[@]}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${ASSETS[@]}" --clobber
           else
@@ -138,7 +138,16 @@ jobs:
           fs.writeFileSync('ghpkg/package/package.json', JSON.stringify(pkg, null, 2) + '\n');
           NODE
           cd ghpkg/package
-          npm publish --access public
+          VERSION="$(node -p "require('./package.json').version")"
+          # Idempotent across retags of the same version.
+          if npm publish --access public; then
+            echo "Published @william-mcgonagle/meitheal@${VERSION}"
+          elif npm view "@william-mcgonagle/meitheal@${VERSION}" version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "Already published @william-mcgonagle/meitheal@${VERSION}; continuing"
+          else
+            echo "GitHub Packages publish failed and version is not present" >&2
+            exit 1
+          fi
 
   publish-npmjs:
     needs: pack
