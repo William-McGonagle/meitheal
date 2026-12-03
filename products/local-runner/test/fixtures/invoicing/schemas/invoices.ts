@@ -9,7 +9,7 @@ export const invoicesSchema = defineSchema({
       id: 'tbl_invoice',
       primaryKey: ['fld_id'],
       fields: {
-        id: t.uuid({ id: 'fld_id' }).unique.default('uuid'),
+        id: t.uuid({ id: 'fld_id' }).unique().default('uuid'),
         customerId: t.uuid({ id: 'fld_customer' }).references({
           kind: 'cross-db',
           schemaId: 'crm.customers',
@@ -18,7 +18,7 @@ export const invoicesSchema = defineSchema({
         amountCents: t.integer({ id: 'fld_amount' }),
         status: t.enum({ id: 'fld_status', values: ['draft', 'open', 'paid'] }).default('open'),
         createdAt: t.text({ id: 'fld_created' }),
-        paidAt: t.text({ id: 'fld_paid_at' }).nullable,
+        paidAt: t.text({ id: 'fld_paid_at' }).nullable(),
       },
     }),
   },

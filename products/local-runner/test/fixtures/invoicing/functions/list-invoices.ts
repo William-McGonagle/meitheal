@@ -7,18 +7,18 @@ export const listInvoices = defineFunction({
   id: 'finance.invoices.list',
   version: '1.0.0',
   input: z.object({
-    customerId: z.string.min(1).max(64),
-    limit: z.number.int.min(1).max(100).optional,
+    customerId: z.string().min(1).max(64),
+    limit: z.number().int().min(1).max(100).optional(),
   }),
   output: z.object({
     rows: z.array(
       z.object({
-        id: z.string,
-        customerId: z.string,
-        amountCents: z.number,
-        status: z.string,
-        createdAt: z.string,
-        paidAt: z.string.nullable,
+        id: z.string(),
+        customerId: z.string(),
+        amountCents: z.number(),
+        status: z.string(),
+        createdAt: z.string(),
+        paidAt: z.string().nullable(),
       }),
     ),
   }),

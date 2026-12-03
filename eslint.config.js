@@ -12,6 +12,7 @@ export default tseslint.config(
       '.platform/**',
       '**/.platform-build/**',
       '**/test/.tmp/**',
+      '.wip-broken/**',
     ],
   },
   js.configs.recommended,

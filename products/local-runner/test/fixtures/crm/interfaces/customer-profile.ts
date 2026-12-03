@@ -7,7 +7,7 @@ export const customerProfile = defineInterface({
   version: '1.0.0',
   kind: 'surface-slot',
   route: '/customers/:customerId',
-  context: z.object({ customerId: z.string }),
+  context: z.object({ customerId: z.string() }),
   slots: [
     {
       id: 'toolbar',

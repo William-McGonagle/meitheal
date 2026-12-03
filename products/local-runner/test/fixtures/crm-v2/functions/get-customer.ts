@@ -6,14 +6,14 @@ import { rowFromDb } from './_shared.js';
 export const getCustomer = defineFunction({
   id: 'crm.customers.get',
   version: '2.0.0',
-  input: z.object({ id: z.string.min(1).max(64) }),
+  input: z.object({ id: z.string().min(1).max(64) }),
   output: z.object({
-    id: z.string,
-    companyName: z.string,
+    id: z.string(),
+    companyName: z.string(),
     status: z.enum(['active', 'inactive', 'suspended']),
-    industry: z.string.nullable,
-    ownerId: z.string,
-    email: z.string.nullable,
+    industry: z.string().nullable(),
+    ownerId: z.string(),
+    email: z.string().nullable(),
   }),
   access: {
     grants: [{ resource: 'db/crm/table/tbl_customer', operations: ['read'] }],

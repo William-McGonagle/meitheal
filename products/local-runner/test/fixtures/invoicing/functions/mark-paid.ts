@@ -6,14 +6,14 @@ import { mapInvoice } from './_shared.js';
 export const markPaid = defineFunction({
   id: 'finance.invoices.mark-paid',
   version: '1.0.0',
-  input: z.object({ invoiceId: z.string.min(1).max(64) }),
+  input: z.object({ invoiceId: z.string().min(1).max(64) }),
   output: z.object({
-    id: z.string,
-    customerId: z.string,
-    amountCents: z.number,
+    id: z.string(),
+    customerId: z.string(),
+    amountCents: z.number(),
     status: z.literal('paid'),
-    paidAt: z.string,
-    eventId: z.string,
+    paidAt: z.string(),
+    eventId: z.string(),
   }),
   access: {
     grants: [{ resource: 'db/finance/table/tbl_invoice', operations: ['read', 'update'] }],
@@ -28,7 +28,7 @@ export const markPaid = defineFunction({
     })) as { kind?: string; row?: Record<string, unknown> } | null;
     const row = found?.kind === 'row' && found.row ? mapInvoice(found.row) : null;
     if (!row) throw new Error(`Invoice not found: ${input.invoiceId}`);
-    const paidAt = new Date.toISOString();
+    const paidAt = new Date().toISOString();
     await ctx.db('finance', 'finance.invoices@1.0.0').execute({
       op: 'update',
       table: 'tbl_invoice',

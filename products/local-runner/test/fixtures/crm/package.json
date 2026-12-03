@@ -1,9 +1,9 @@
 {
-  "name": "@fixtures/crm",
+  "name": "@examples/crm",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Test fixture — CRM app — customers schema, profile interface, list/profile routes (Phase 16).",
+  "description": "Reference CRM app — customers schema, profile interface, list/profile routes (Phase 16).",
   "platform": {
     "appId": "crm"
   },

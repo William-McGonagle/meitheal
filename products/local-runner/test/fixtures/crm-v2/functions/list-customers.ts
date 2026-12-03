@@ -6,16 +6,16 @@ import { rowFromDb } from './_shared.js';
 export const listCustomers = defineFunction({
   id: 'crm.customers.list',
   version: '2.0.0',
-  input: z.object({ limit: z.number.int.min(1).max(100).optional }),
+  input: z.object({ limit: z.number().int().min(1).max(100).optional() }),
   output: z.object({
     rows: z.array(
       z.object({
-        id: z.string,
-        companyName: z.string,
+        id: z.string(),
+        companyName: z.string(),
         status: z.enum(['active', 'inactive', 'suspended']),
-        industry: z.string.nullable,
-        ownerId: z.string,
-        email: z.string.nullable,
+        industry: z.string().nullable(),
+        ownerId: z.string(),
+        email: z.string().nullable(),
       }),
     ),
   }),

@@ -1,6 +1,6 @@
 import { defineApp } from '@meitheal/manifest';
 
-/** CRM 2.0.0 — schemas/functions/interfaces/routes discovered. */
+/** CRM 2.0.0 — schemas/functions/interfaces/routes discovered (ADR-0013). */
 export const app = defineApp({
   id: 'crm',
   name: 'CRM',

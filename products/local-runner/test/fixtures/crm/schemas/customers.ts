@@ -12,11 +12,11 @@ export const customersSchema = defineSchema({
       id: 'tbl_customer',
       primaryKey: ['fld_id'],
       fields: {
-        id: t.uuid({ id: 'fld_id' }).unique.default('uuid'),
+        id: t.uuid({ id: 'fld_id' }).unique().default('uuid'),
         name: t.text({ id: 'fld_name' }),
         active: t.boolean({ id: 'fld_active' }).default(true),
         ownerId: t.text({ id: 'fld_owner' }),
-        email: t.text({ id: 'fld_email' }).nullable,
+        email: t.text({ id: 'fld_email' }).nullable(),
       },
     }),
   },

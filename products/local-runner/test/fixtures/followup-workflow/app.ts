@@ -2,7 +2,7 @@ import { defineApp } from '@meitheal/manifest';
 
 /**
  * Independently installed follow-up workflow app (Phase 16.04).
- * workflows/invoice-followup.ts is discovered; its WorkflowDefinition
+ * workflows/invoice-followup.ts is discovered (ADR-0013); its WorkflowDefinition
  * is wrapped into a workflow ref so the runner can sync contracts/workflows/* on install.
  */
 export const app = defineApp({

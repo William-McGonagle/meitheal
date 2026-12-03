@@ -9,7 +9,7 @@ export const notesSchema = defineSchema({
       id: 'tbl_note',
       primaryKey: ['fld_id'],
       fields: {
-        id: t.uuid({ id: 'fld_id' }).unique.default('uuid'),
+        id: t.uuid({ id: 'fld_id' }).unique().default('uuid'),
         customerId: t.uuid({ id: 'fld_customer' }).references({
           kind: 'cross-db',
           schemaId: 'crm.customers',

@@ -1,9 +1,9 @@
 {
-  "name": "@fixtures/crm-v2",
+  "name": "@examples/crm-v2",
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "CRM upgrade test fixture — customers@2.0.0 with companyName + status (Phase 16.05).",
+  "description": "CRM upgrade artifact — customers@2.0.0 with companyName + status (Phase 16.05).",
   "platform": {
     "appId": "crm"
   },

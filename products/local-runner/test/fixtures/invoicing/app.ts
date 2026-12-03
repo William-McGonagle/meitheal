@@ -1,7 +1,7 @@
 import { defineApp } from '@meitheal/manifest';
 /**
  * Invoicing (Phase 16.03) — finance.invoices on a separate SQLite DB.
- * schemas/, functions/, events/, slots/ discovered.
+ * schemas/, functions/, events/, slots/ discovered (ADR-0013).
  */
 export const app = defineApp({
   id: 'invoicing',

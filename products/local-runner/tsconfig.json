@@ -2,5 +2,5 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": { "composite": false, "noEmit": true, "types": ["node"] },
   "include": ["src", "test"],
-  "exclude": ["test/ui-helpers.ts"]
+  "exclude": ["test/ui-helpers.ts", "test/fixtures"]
 }

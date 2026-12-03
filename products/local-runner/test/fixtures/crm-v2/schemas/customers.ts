@@ -13,15 +13,15 @@ export const customersSchema = defineSchema({
       id: 'tbl_customer',
       primaryKey: ['fld_id'],
       fields: {
-        id: t.uuid({ id: 'fld_id' }).unique.default('uuid'),
+        id: t.uuid({ id: 'fld_id' }).unique().default('uuid'),
         companyName: t.text({ id: 'fld_name' }),
         status: t.enum({
           id: 'fld_status',
           values: ['active', 'inactive', 'suspended'],
         }),
-        industry: t.text({ id: 'fld_industry' }).nullable,
+        industry: t.text({ id: 'fld_industry' }).nullable(),
         ownerId: t.text({ id: 'fld_owner' }),
-        email: t.text({ id: 'fld_email' }).nullable,
+        email: t.text({ id: 'fld_email' }).nullable(),
       },
     }),
   },

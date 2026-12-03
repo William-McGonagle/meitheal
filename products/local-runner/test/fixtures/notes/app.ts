@@ -2,7 +2,7 @@ import { defineApp } from '@meitheal/manifest';
 
 /**
  * Customer Notes (Phase 16.02) — consumes CRM contracts; slots discovered from slots/.
- * schemas/ + functions/ discovered.
+ * schemas/ + functions/ discovered (ADR-0013).
  */
 export const app = defineApp({
   id: 'customer-notes',
