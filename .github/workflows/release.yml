@@ -88,8 +88,20 @@ jobs:
             "" \
             "Requires Node \`>=24.16.0 <25\`."
           )"
-          # Attach files only — download-artifact may nest directories (e.g. packs/).
-          mapfile -t ASSETS < <(find artifacts -type f | sort)
+          # Flatten nested download-artifact trees into uniquely named files.
+          # (Two SHA256SUMS paths would otherwise collide on upload.)
+          mkdir -p release-assets
+          while IFS= read -r -d '' f; do
+            base="$(basename "$f")"
+            parent="$(basename "$(dirname "$f")")"
+            if [ "$base" = "SHA256SUMS" ]; then
+              out="SHA256SUMS-${parent}"
+            else
+              out="$base"
+            fi
+            cp "$f" "release-assets/$out"
+          done < <(find artifacts -type f -print0)
+          mapfile -t ASSETS < <(find release-assets -type f | sort)
           if [ ${#ASSETS[@]} -eq 0 ]; then
             echo "No artifacts to attach" >&2
             exit 1
