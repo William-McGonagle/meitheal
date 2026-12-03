@@ -42,25 +42,7 @@ jobs:
       - run: pnpm bench
         continue-on-error: true
 
-  # macOS / Windows are best-effort (runner capacity + Node SQLite path gaps).
-  gate-macos:
-    runs-on: macos-latest
-    timeout-minutes: 45
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check:boundaries
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm build
-      - run: pnpm test
-
+  # Windows is best-effort (Node SQLite + path semantics still have gaps).
   gate-windows:
     runs-on: windows-latest
     timeout-minutes: 45
