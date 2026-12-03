@@ -12,15 +12,9 @@ env:
 
 jobs:
   # Primary gate — mirrors `pnpm gate` plus release extras.
-  # macOS is best-effort: GitHub hosted arm64 runners often queue out under capacity.
   gate:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     timeout-minutes: 45
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,7 +42,25 @@ jobs:
       - run: pnpm bench
         continue-on-error: true
 
-  # Windows is best-effort: Node SQLite + path semantics still have gaps (docs/platform-support.md).
+  # macOS / Windows are best-effort (runner capacity + Node SQLite path gaps).
+  gate-macos:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:boundaries
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+
   gate-windows:
     runs-on: windows-latest
     timeout-minutes: 45
@@ -69,17 +81,11 @@ jobs:
       - run: pnpm check:sdk-consumer
       - run: pnpm check:publishable
 
-  # Platform-specific runner bundles + SDK packs (uploaded for Releases).
-  # Bundle still runs after gate because macOS gate is continue-on-error; ubuntu gate is required.
+  # Ubuntu runner bundles + SDK packs (uploaded for Releases).
   bundle:
     needs: gate
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -94,7 +100,7 @@ jobs:
       - run: pnpm package:sdk
       - uses: actions/upload-artifact@v4
         with:
-          name: bundle-${{ matrix.os }}
+          name: bundle-ubuntu-latest
           path: |
             .platform-build/release/*.tar.gz
             .platform-build/release/SHA256SUMS

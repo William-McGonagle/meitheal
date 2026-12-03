@@ -30,16 +30,11 @@ env:
   CI: true
 
 jobs:
-  # Ubuntu pack is required for Releases + GitHub Packages. macOS is best-effort
-  # (hosted arm64 runners frequently fail to acquire under capacity).
+  # Pack on Ubuntu only. Hosted macOS arm64 runners often never acquire under
+  # capacity and would block Releases/Packages when used in a required matrix.
   pack:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     timeout-minutes: 45
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,10 +50,9 @@ jobs:
       - run: pnpm package:sdk
       - run: pnpm package:runner --verify
       - run: pnpm package:cli
-        if: matrix.os == 'ubuntu-latest' || matrix.os == 'macos-latest'
       - uses: actions/upload-artifact@v4
         with:
-          name: release-${{ matrix.os }}
+          name: release-ubuntu-latest
           path: |
             .platform-build/packs/*
             .platform-build/release/*.tar.gz
