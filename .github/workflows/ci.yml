@@ -12,6 +12,7 @@ env:
 
 jobs:
   # Primary gate — mirrors `pnpm gate` plus release extras.
+  # macOS is best-effort: GitHub hosted arm64 runners often queue out under capacity.
   gate:
     strategy:
       fail-fast: false
@@ -19,6 +20,7 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,6 +70,7 @@ jobs:
       - run: pnpm check:publishable
 
   # Platform-specific runner bundles + SDK packs (uploaded for Releases).
+  # Bundle still runs after gate because macOS gate is continue-on-error; ubuntu gate is required.
   bundle:
     needs: gate
     strategy:
@@ -76,6 +79,7 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

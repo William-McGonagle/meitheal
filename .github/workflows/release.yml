@@ -30,6 +30,8 @@ env:
   CI: true
 
 jobs:
+  # Ubuntu pack is required for Releases + GitHub Packages. macOS is best-effort
+  # (hosted arm64 runners frequently fail to acquire under capacity).
   pack:
     strategy:
       fail-fast: false
@@ -37,6 +39,7 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:
