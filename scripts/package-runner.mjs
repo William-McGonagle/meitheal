@@ -47,7 +47,9 @@ const run = (cmd, cmdArgs, cwd = root) =>
   execFileSync(cmd, cmdArgs, { cwd, stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8' });
 
 if (process.platform === 'win32') {
-  console.error('package-runner: Windows bundling is not implemented or verified. Use a POSIX host.');
+  console.error(
+    'package-runner: Windows bundling is not implemented or verified. Use a POSIX host.',
+  );
   process.exit(1);
 }
 

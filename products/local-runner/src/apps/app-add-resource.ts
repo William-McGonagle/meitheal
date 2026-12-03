@@ -139,9 +139,7 @@ export function addResource(options: AddResourceOptions): AddResourceResult {
   const fieldDefs = [
     ` id: t.uuid({ id: 'fld_id' }).unique().default('uuid'),`,
     ` name: t.text({ id: 'fld_name' }),`,
-    ...extraFields.map(
-      (f, i) => ` ${f}: t.text({ id: 'fld_${shortId(f)}_${i}' }).nullable(),`,
-    ),
+    ...extraFields.map((f, i) => ` ${f}: t.text({ id: 'fld_${shortId(f)}_${i}' }).nullable(),`),
   ].join('\n');
 
   const zodExtra = extraFields
@@ -154,8 +152,7 @@ export function addResource(options: AddResourceOptions): AddResourceResult {
     ` id: { id: 'fld_id', kind: 'uuid' as const, nullable: false },`,
     ` name: { id: 'fld_name', kind: 'text' as const, nullable: false },`,
     ...extraFields.map(
-      (f, i) =>
-        ` ${f}: { id: 'fld_${shortId(f)}_${i}', kind: 'text' as const, nullable: true },`,
+      (f, i) => ` ${f}: { id: 'fld_${shortId(f)}_${i}', kind: 'text' as const, nullable: true },`,
     ),
   ].join('\n');
 

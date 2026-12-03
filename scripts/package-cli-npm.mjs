@@ -29,12 +29,13 @@ const root = join(fileURLToPath(import.meta.url), '..', '..');
 const args = process.argv.slice(2);
 const doPublish = args.includes('--publish');
 const outDir = resolve(
-  args.includes('--out') ? args[args.indexOf('--out') + 1] : join(root, '.platform-build', 'npm-cli'),
+  args.includes('--out')
+    ? args[args.indexOf('--out') + 1]
+    : join(root, '.platform-build', 'npm-cli'),
 );
 const stage = join(outDir, 'meitheal');
 
-const run = (cmd, cmdArgs, cwd = root) =>
-  execFileSync(cmd, cmdArgs, { cwd, stdio: 'inherit' });
+const run = (cmd, cmdArgs, cwd = root) => execFileSync(cmd, cmdArgs, { cwd, stdio: 'inherit' });
 
 const runnerDir = join(root, 'products', 'local-runner');
 const shellDist = join(root, 'apps', 'local-shell', 'dist');
@@ -213,9 +214,13 @@ writeFileSync(
 chmodSync(join(stage, 'dist', 'bin.js'), 0o755);
 
 console.log('package-cli-npm: smoke `meitheal version --json`');
-const versionOut = execFileSync(process.execPath, [join(stage, 'dist', 'bin.js'), 'version', '--json'], {
-  encoding: 'utf8',
-});
+const versionOut = execFileSync(
+  process.execPath,
+  [join(stage, 'dist', 'bin.js'), 'version', '--json'],
+  {
+    encoding: 'utf8',
+  },
+);
 const versionJson = JSON.parse(versionOut);
 if (!versionJson.ok) {
   console.error('package-cli-npm: version smoke failed', versionOut);
