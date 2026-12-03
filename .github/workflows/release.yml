@@ -137,16 +137,29 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          TGZ=$(find artifacts -name 'meitheal-*.tgz' | head -1)
+          # Prefer the npm-cli artifact; never pick SDK packs like meitheal-manifest-*.tgz.
+          TGZ=$(find artifacts -path '*/npm-cli/meitheal-*.tgz' | head -1)
+          if [ -z "$TGZ" ]; then
+            TGZ=$(find artifacts -regex '.*/meitheal-[0-9][^/]*\.tgz$' | head -1)
+          fi
           if [ -z "$TGZ" ]; then echo "CLI tarball missing from artifacts" >&2; exit 1; fi
+          echo "Using CLI tarball: $TGZ"
           # GitHub Packages requires an owner-scoped name. Republish the packed
           # CLI under @william-mcgonagle/meitheal so it appears under Packages.
-          mkdir -p ghpkg && tar -xzf "$TGZ" -C ghpkg
+          rm -rf ghpkg && mkdir -p ghpkg && tar -xzf "$TGZ" -C ghpkg
           node <<'NODE'
           const fs = require('fs');
           const pkg = JSON.parse(fs.readFileSync('ghpkg/package/package.json', 'utf8'));
+          if (pkg.name !== 'meitheal' || !pkg.bin?.meitheal) {
+            console.error(`Refusing to publish non-CLI package: name=${pkg.name}`);
+            process.exit(1);
+          }
           pkg.name = '@william-mcgonagle/meitheal';
           pkg.publishConfig = { registry: 'https://npm.pkg.github.com' };
+          pkg.repository = {
+            type: 'git',
+            url: 'https://github.com/William-McGonagle/meitheal.git',
+          };
           fs.writeFileSync('ghpkg/package/package.json', JSON.stringify(pkg, null, 2) + '\n');
           NODE
           cd ghpkg/package
